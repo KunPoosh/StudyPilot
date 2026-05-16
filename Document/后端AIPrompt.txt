@@ -1,0 +1,2 @@
+这是个前后端全栈项目，参考根目录下\Document下的文档了解项目内容，数据库表设计位于\DB目录下，确认数据结构时请参考表结构。
+后端项目主目录位于Backend\StudyPilot，项目依赖参考主目录下pom.xml，实现功能时可以使用已使用的依赖来简化实现。后端项目有多个配置文件位于Backend\StudyPilot\src\main\resources下，配置了数据库相关内容。项目主要java类位于Backend\StudyPilot\src\main\java\com\poosh\studypilot目录下。主代码已经按照架构分目录归类，其中common和config中有部分规范和工具类，项目有使用OpenAPI，实现时需要参考或使用相关内容。 服务器相关内容参考\Document\服务器配置.txt，可以直接在本地通过ssh poosh直接访问服务器。

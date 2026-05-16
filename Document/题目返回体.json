@@ -1,0 +1,123 @@
+{
+    "code": 0,
+    "message": "success",
+    "data": [
+        {
+            "answer": "B",
+            "category": "基础概念",
+            "courseName": "软件测试",
+            "createdAt": "2026-03-17T14:04:13.911618",
+            "createdBy": null,
+            "deletedAt": null,
+            "difficulty": "easy",
+            "explanation": "软件测试的根本目的是通过执行程序来发现其中的缺陷和错误，而非证明软件无缺陷。",
+            "extra": {},
+            "id": 2,
+            "options": [
+                {
+                    "label": "A",
+                    "content": "证明软件没有缺陷"
+                },
+                {
+                    "label": "B",
+                    "content": "发现软件中的缺陷和错误"
+                },
+                {
+                    "label": "C",
+                    "content": "提高程序员的编码能力"
+                },
+                {
+                    "label": "D",
+                    "content": "替代代码审查"
+                }
+            ],
+            "status": "published",
+            "stem": "软件测试的目的是什么？",
+            "tags": [
+                "测试基础",
+                "概念"
+            ],
+            "type": "single_choice",
+            "updatedAt": "2026-03-17T14:04:13.911618"
+        },
+        {
+            "answer": "A,C,D",
+            "category": "测试方法",
+            "courseName": "软件测试",
+            "createdAt": "2026-03-17T14:04:37.018168",
+            "createdBy": null,
+            "deletedAt": null,
+            "difficulty": "medium",
+            "explanation": "等价类划分、边界值分析、因果图法都是黑盒测试方法；语句覆盖属于白盒测试方法。",
+            "extra": {},
+            "id": 3,
+            "options": [
+                {
+                    "label": "A",
+                    "content": "等价类划分"
+                },
+                {
+                    "label": "B",
+                    "content": "语句覆盖"
+                },
+                {
+                    "label": "C",
+                    "content": "边界值分析"
+                },
+                {
+                    "label": "D",
+                    "content": "因果图法"
+                }
+            ],
+            "status": "published",
+            "stem": "以下哪些属于黑盒测试方法？",
+            "tags": [
+                "黑盒测试",
+                "测试方法"
+            ],
+            "type": "multiple_choice",
+            "updatedAt": "2026-03-17T14:04:37.018168"
+        },
+        {
+            "answer": "验收测试",
+            "category": "测试模型",
+            "courseName": "软件测试",
+            "createdAt": "2026-03-17T14:04:57.474355",
+            "createdBy": null,
+            "deletedAt": null,
+            "difficulty": "easy",
+            "explanation": "V模型中，需求分析对应验收测试，概要设计对应系统测试，详细设计对应集成测试，编码对应单元测试。",
+            "extra": {},
+            "id": 4,
+            "options": null,
+            "status": "published",
+            "stem": "软件测试的V模型中，与需求分析对应的测试阶段是______。",
+            "tags": [
+                "V模型"
+            ],
+            "type": "fill_blank",
+            "updatedAt": "2026-03-17T14:04:57.474355"
+        },
+        {
+            "answer": "单元测试针对最小的可测试单元（如函数、方法）进行测试，重点验证其逻辑正确性；集成测试在单元测试基础上，将模块组合起来进行测试，重点验证模块间的接口和交互是否正确。",
+            "category": "测试级别",
+            "courseName": "软件测试",
+            "createdAt": "2026-03-17T14:05:04.287232",
+            "createdBy": null,
+            "deletedAt": null,
+            "difficulty": "hard",
+            "explanation": "单元测试关注内部逻辑，通常由开发人员执行；集成测试关注模块间的协作，常见策略有自顶向下、自底向上和大爆炸集成等。",
+            "extra": {},
+            "id": 5,
+            "options": null,
+            "status": "published",
+            "stem": "请简述单元测试和集成测试的区别，并说明各自的测试重点。",
+            "tags": [
+                "单元测试",
+                "集成测试"
+            ],
+            "type": "short_answer",
+            "updatedAt": "2026-03-17T14:05:04.287232"
+        }
+    ]
+}

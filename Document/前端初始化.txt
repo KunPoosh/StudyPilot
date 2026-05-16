@@ -1,0 +1,57 @@
+一、项目基本信息
+
+项目名称：
+
+StudyPilot Front端系统
+
+项目目录：
+
+studypilot-web
+
+前端技术栈：
+
+React 18
+Vite
+TypeScript
+Tailwind CSS v4
+shadcn/ui
+
+开发环境：
+
+Node.js v24.14.0
+npm v11.9.0
+VSCode
+二、项目创建
+
+创建 React + Vite + TypeScript 项目
+
+npm create vite@latest studypilot-web -- --template react-ts
+
+三、核心依赖安装
+
+安装前端核心业务依赖：
+
+npm install react-router-dom axios zustand @tanstack/react-query react-hook-form zod @hookform/resolve
+四、Tailwind CSS 安装
+
+安装 Tailwind：
+
+npm install tailwindcss @tailwindcss/vite
+
+六、shadcn/ui 初始化
+
+初始化组件系统：
+
+npx shadcn@latest init
+
+七、UI组件安装
+
+安装第一批常用组件：
+
+npx shadcn@latest add button input card form label textarea dialog dropdown-menu avatar badge tabs table separ
+
+八、后续UI组件安装
+
+题库多选答案组件（Checkbox）：
+
+npx shadcn@latest add checkbox

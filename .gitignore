@@ -1,0 +1,54 @@
+# ───────────── 敏感配置（含密钥/密码，禁止提交）─────────────
+# 后端真实配置：数据库密码 / JWT secret / 豆包 API Key / OSS 双密钥
+Backend/StudyPilot/src/main/resources/application-dev.yml
+Backend/StudyPilot/src/main/resources/application-prod.yml
+# 服务器登录与数据库密码
+Document/服务器配置.txt
+# 通用 env / 密钥文件
+.env
+*.env
+!*.env.example
+*.pem
+*.key
+*.p12
+*.keystore
+
+# ───────────── 大体积二进制（不入版本库）─────────────
+docker/package/
+*.tar
+*.zip
+
+# ───────────── Java / Maven（后端）─────────────
+target/
+!**/src/main/**/target/
+!**/src/test/**/target/
+HELP.md
+.mvn/wrapper/maven-wrapper.jar
+*.iml
+*.iws
+*.ipr
+
+# ───────────── Node / Vite（前端）─────────────
+node_modules/
+dist/
+dist-ssr/
+*.local
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# ───────────── IDE / 系统 ─────────────
+.idea/
+.vscode/
+!.vscode/extensions.json
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# ───────────── Claude Code 本地状态 ─────────────
+.claude/

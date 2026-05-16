@@ -1,0 +1,47 @@
+Response：
+curl https://ark.cn-beijing.volces.com/api/v3/responses \
+-H "Authorization: Bearer 7a5bf2ba-7b0c-492a-a09a-681c38ced861" \
+-H 'Content-Type: application/json' \
+-d '{
+    "model": "doubao-seed-2-0-pro-260215",
+    "input": [
+        {
+            "role": "user",
+            "content": [
+                {
+                    "type": "input_image",
+                    "image_url": "https://ark-project.tos-cn-beijing.volces.com/doc_image/ark_demo_img_1.png"
+                },
+                {
+                    "type": "input_text",
+                    "text": "你看见了什么？"
+                }
+            ]
+        }
+    ]
+}'
+
+Chat：
+curl https://ark.cn-beijing.volces.com/api/v3/chat/completions \
+  -H "Content-Type: application/json" \
+  -H "Authorization: Bearer 7a5bf2ba-7b0c-492a-a09a-681c38ced861" \
+  -d $'{
+    "model": "doubao-seed-2-0-pro-260215",
+    "messages": [
+        {
+            "content": [
+                {
+                    "image_url": {
+                        "url": "https://ark-project.tos-cn-beijing.ivolces.com/images/view.jpeg"
+                    },
+                    "type": "image_url"
+                },
+                {
+                    "text": "图片主要讲了什么?",
+                    "type": "text"
+                }
+            ],
+            "role": "user"
+        }
+    ]
+}'

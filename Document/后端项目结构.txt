@@ -1,0 +1,118 @@
+com.poosh.studypilot/
+├── StudyPilotApplication.java          -- 启动类
+│
+├── common/                             -- 通用组件
+│   ├── Result.java                     -- 统一响应 Result<T>
+│   ├── PageResult.java                 -- 分页响应封装
+│   └── BusinessException.java          -- 业务异常
+│
+├── config/                             -- 配置层
+│   ├── SecurityConfig.java             -- Spring Security 过滤链 + BCrypt
+│   ├── OpenApiConfig.java              -- Swagger UI Bearer Token 支持
+│   ├── GlobalExceptionHandler.java     -- 全局异常处理
+│   ├── AiProperties.java               -- 豆包大模型配置（@ConfigurationProperties "ai.doubao"）
+│   ├── OssProperties.java              -- 京东云 OSS 配置（@ConfigurationProperties "oss"）
+│   └── S3ClientConfig.java             -- S3Client Bean，注入到对象存储服务层
+│
+├── filter/                             -- 过滤器
+│   └── JwtAuthenticationFilter.java    -- JWT 令牌验证拦截器（重写 shouldNotFilterAsyncDispatch
+│                                          以适配 SSE 流式请求）
+│
+├── util/                               -- 工具类
+│   ├── JwtUtils.java                   -- JWT 生成 / 解析 / 验证
+│   └── SecurityUtils.java              -- 获取当前登录用户 / 角色
+│
+├── entity/          (15个)             -- JPA 实体
+│   ├── SysUser
+│   ├── Course / CourseUnit / CourseLesson / CourseMaterial / MaterialChunk
+│   ├── KnowledgePoint / Question
+│   ├── Assignment / AssignmentSubmission
+│   ├── CommunityPost / CommunityComment
+│   ├── AiChatSession / AiChatMessage
+│   └── FileNode                        -- 资料库目录树节点（folder / file）
+│
+├── repository/      (15个)             -- Spring Data JPA 仓储
+│
+├── dto/                                -- 按业务分子包
+│   ├── PageQuery.java                  -- 通用分页参数
+│   ├── auth/        login / register / token
+│   ├── user/        增删改查
+│   ├── course/  unit/  lesson/         课程三层
+│   ├── material/ chunk/                课程资料 + 切片
+│   ├── knowledgepoint/  question/      知识点 + 题目
+│   ├── assignment/  submission/        作业 + 提交
+│   ├── post/  comment/                 社区
+│   ├── chat/                           AI 会话 / 消息 / 对话请求与响应
+│   └── repo/                           资料库（FolderCreateDTO, FileNodeView, BreadcrumbItem）
+│
+├── service/                            -- 业务层
+│   ├── 14 个领域 Service                -- 标准 CRUD（用户、课程、社区、AI 会话/消息 等）
+│   │   注：CourseMaterialService 在 create/update/delete 时按状态变化同步 RAG 索引
+│   │       （调用 RagService.chunkAndEmbed / deleteChunksOf）
+│   ├── ai/
+│   │   ├── DoubaoClient.java           -- 火山方舟（豆包）OpenAI 兼容客户端：
+│   │   │                                  - chat()       同步对话
+│   │   │                                  - streamChat() SSE 流式对话
+│   │   │                                  - embed()      多模态 embedding（/embeddings/multimodal）
+│   │   │                                                 单条 input × N 次循环，含 5xx 重试
+│   │   └── AiChatService.java          -- 对话编排：取/建会话→落 user 消息→（RAG 模式时检索资料）
+│   │                                       →拼 system prompt（chat 角色或 RAG 角色 + 资料）
+│   │                                       →拼最近20条历史→调 LLM→落 assistant 消息
+│   │                                       （含 rag_enabled / source_material_ids）→更新 last_message_at
+│   ├── rag/                            -- RAG 编排（写入侧 + 读取侧）
+│   │   ├── RagService.java             -- chunkAndEmbed: 切片→调 embedding→JdbcTemplate 写入向量列
+│   │   │                                  retrieve:      query 向量化→pgvector 余弦检索→拼 system 上下文
+│   │   │                                  deleteChunksOf: 资料下线时清向量
+│   │   ├── TextChunker.java            -- 中文段落 + 滑窗切片工具（目标 500 字 / 重叠 50 字）
+│   │   └── RagContext.java             -- 检索结果记录（materialIds + system contextText）
+│   └── storage/
+│       ├── FileStorageService.java     -- 京东云 OSS 抽象层（put / get / delete / generateKey）
+│       └── FileNodeService.java        -- 资料库目录树编排：列表 / 面包屑 / 新建目录 /
+│                                          上传 / 下载 / 软删除（递归 CTE 级联）
+│
+└── controller/      (17个)             -- REST 控制器
+    ├── AuthController                  -- /api/auth/**            放行
+    ├── UserController                  -- /api/users/**
+    ├── CourseController / CourseUnitController / CourseLessonController
+    ├── CourseMaterialController / MaterialChunkController
+    ├── KnowledgePointController / QuestionController
+    ├── AssignmentController / AssignmentSubmissionController
+    ├── CommunityPostController / CommunityCommentController
+    ├── AiChatSessionController / AiChatMessageController   -- 历史会话 / 消息的 CRUD
+    ├── AiController                    -- /api/ai/chat（同步） & /api/ai/chat/stream（SSE）
+    └── RepoController                  -- /api/repo/**            资料库
+
+────────────────────────────────────────────────────────────────────
+关键依赖（pom.xml 摘录）
+- spring-boot-starter-web / -data-jpa / -data-redis / -security / -validation
+- postgresql 驱动
+- springdoc-openapi-starter-webmvc-ui  → Swagger UI
+- jjwt 0.12.6                          → JWT
+- software.amazon.awssdk:s3 2.30.20    → 京东云 OSS（S3 兼容）
+                                          注：客户端构建时需关闭 flexible checksums
+                                          （RequestChecksumCalculation.WHEN_REQUIRED +
+                                           ResponseChecksumValidation.WHEN_REQUIRED +
+                                           chunkedEncodingEnabled(false)），
+                                          否则会被服务端 501 拒绝。
+
+────────────────────────────────────────────────────────────────────
+配置文件 src/main/resources/
+- application.yml          --  active: dev
+- application-dev.yml      --  本地开发：PG 15432 / Redis 16379 / 豆包公网 / OSS 公网
+- application-prod.yml     --  服务器部署：容器内域名 + Redis 6379 + 内网 OSS（待切换）
+
+外部服务：
+- 豆包大模型：https://ark.cn-beijing.volces.com/api/v3
+    - /chat/completions           对话（同步 + SSE 流式）
+    - /embeddings/multimodal      多模态 embedding（RAG 用，单条 input × N 次循环）
+                                  当前接入点：ep-20260514194915-twf88（doubao-embedding-vision-250615，2048 维）
+- pgvector 0.8.x（PG 16 扩展，向量列 + 余弦距离运算符 <=>）
+- 京东云 OSS：s3.cn-north-1.jdcloud-oss.com / bucket: study-pilot
+
+application-dev.yml 新增的 RAG 配置（ai.doubao 节点下）：
+- embedding-model       embedding 接入点 ID
+- embedding-dim         向量维度（2048）
+- rag-top-k             检索召回数（默认 5）
+- chunk-size            切片目标字符数（默认 500）
+- chunk-overlap         相邻切片重叠字符数（默认 50）
+- 单文件上限：100MB；目录最大深度：10 层

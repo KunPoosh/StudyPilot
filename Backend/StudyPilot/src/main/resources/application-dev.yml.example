@@ -1,0 +1,60 @@
+# 本地开发配置模板。复制为 application-dev.yml 并填入真实值后使用。
+# application-dev.yml 已被 .gitignore，请勿提交真实密钥。
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:15432/studypilot
+    username: studypilot
+    password: <DB_PASSWORD>
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: none
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+    open-in-view: false
+
+  data:
+    redis:
+      host: localhost
+      port: 16379
+      timeout: 5000
+
+  servlet:
+    multipart:
+      max-file-size: 100MB
+      max-request-size: 105MB
+
+server:
+  port: 8080
+
+jwt:
+  secret: <JWT_SECRET_64_CHARS_MIN>
+  expiration: 86400000
+
+ai:
+  doubao:
+    base-url: https://ark.cn-beijing.volces.com/api/v3
+    api-key: <DOUBAO_API_KEY>
+    default-model: doubao-seed-2-0-pro-260215
+    timeout-ms: 60000
+    history-limit: 20
+    embedding-model: <DOUBAO_EMBEDDING_ENDPOINT_ID>
+    embedding-dim: 2048
+    rag-top-k: 5
+    chunk-size: 500
+    chunk-overlap: 50
+
+oss:
+  endpoint: https://s3.cn-north-1.jdcloud-oss.com
+  region: cn-north-1
+  bucket: study-pilot
+  access-key: <OSS_ACCESS_KEY>
+  secret-key: <OSS_SECRET_KEY>
+  key-prefix: repo
+  max-file-size: 104857600
+  max-folder-depth: 10
+  trash-retain-days: 7

@@ -1,0 +1,110 @@
+src/
+├── api/                          # 网络请求层（axios + 业务模块）
+│   ├── axios.ts                  #   axios 实例 + Bearer 拦截器 + Result<T> 解包
+│   ├── auth.ts                   #   登录 / 注册
+│   ├── user.ts                   #   用户 CRUD
+│   ├── material.ts               #   课程资料 CRUD（"知识内容"）
+│   ├── chunk.ts                  #   资料切片 CRUD
+│   ├── course.ts                 #   课程
+│   ├── course-unit.ts            #   课程单元
+│   ├── course-lesson.ts          #   课程小节
+│   ├── question.ts               #   题库
+│   ├── knowledge-point.ts        #   知识点
+│   ├── assignment.ts             #   作业
+│   ├── submission.ts             #   作业提交
+│   ├── community.ts              #   社区帖子
+│   ├── comment.ts                #   评论
+│   ├── ai.ts                     #   AI 会话/消息 CRUD + aiChat（同步）+ aiChatStream（SSE）
+│   └── repo.ts                   #   资料库（列表/面包屑/新建文件夹/上传/下载/删除）
+│
+├── types/                        # TypeScript 类型（对齐后端 schema）
+│   ├── api.ts                    #   Result<T>, PageResult<T>, PageQuery
+│   ├── user.ts / material.ts / chunk.ts / course.ts
+│   ├── question.ts / knowledge-point.ts
+│   ├── assignment.ts / community.ts
+│   ├── ai.ts                     #   会话/消息 + AiChatRequest/Response/StreamEvent
+│   └── repo.ts                   #   FileNodeView / BreadcrumbItem / FolderCreateDTO
+│
+├── store/
+│   └── auth-store.ts             # Zustand + persist（token/user/登录态）
+│
+├── router/
+│   └── index.tsx                 # 路由表 + AuthGuard + AdminGuard
+│                                  AI 对话使用 splat 路由 'ai-chat/*'
+│                                  以保持组件实例不被卸载重挂
+│
+├── layouts/
+│   ├── MainLayout.tsx            # 学生端（顶部导航 + Outlet）
+│   └── AdminLayout.tsx           # 管理端（侧边栏 + Outlet）
+│
+├── pages/
+│   ├── auth/LoginPage.tsx
+│   ├── home/HomePage.tsx
+│   │
+│   ├── materials/
+│   │   ├── MaterialListPage.tsx        -- "学习资料"页（含 Tabs）
+│   │   ├── MaterialDetailPage.tsx
+│   │   ├── QuestionBankPanel.tsx       -- Tab：题库
+│   │   ├── QuestionFormDialog.tsx
+│   │   ├── KnowledgePointPanel.tsx     -- Tab：知识点
+│   │   └── RepoPanel.tsx               -- Tab：资料库（资源管理器）
+│   │
+│   ├── ai/
+│   │   ├── AiChatPage.tsx              -- 主容器（路由参数 + SSE 编排 + state）
+│   │   ├── types.ts                    -- ChatUiMessage 本地类型（streaming 状态机）
+│   │   └── components/
+│   │       ├── SessionSidebar.tsx      -- 左侧会话列表 + 新建/删除
+│   │       ├── MessageList.tsx         -- 消息流 + 气泡 + Markdown(react-markdown+gfm)
+│   │       │                              + 自动滚底
+│   │       ├── ChatInput.tsx           -- 自适应高度 textarea + Enter 发送
+│   │       └── WelcomeCard.tsx         -- 引导卡（无会话时展示）
+│   │
+│   ├── community/CommunityListPage.tsx, PostDetailPage.tsx, CreatePostPage.tsx
+│   ├── courses/CourseListPage.tsx, CourseDetailPage.tsx, ...
+│   ├── assignments/AssignmentDetailPage.tsx, AssignmentTakePage.tsx, SubmissionResultPage.tsx
+│   ├── profile/ProfilePage.tsx
+│   ├── admin/DashboardPage.tsx, UserManagePage.tsx, MaterialManagePage.tsx, PostManagePage.tsx
+│   └── system/NotFoundPage.tsx, ForbiddenPage.tsx
+│
+├── components/
+│   ├── common/                   # PageContainer, LoadingSpinner, EmptyState
+│   ├── business/                 # 业务级共享组件（按需补充）
+│   └── ui/                       # shadcn 组件（avatar/badge/button/card/dialog/
+│                                    dropdown-menu/input/label/select/separator/sheet/
+│                                    skeleton/table/tabs/textarea …）
+│
+├── hooks/                        # 自定义 Hooks（按需补充）
+├── utils/                        # 工具函数（按需补充）
+├── lib/utils.ts                  # cn() 等 shadcn 工具
+├── assets/
+├── App.tsx                       # Provider 容器（QueryClient + Router + Toaster）
+├── main.tsx                      # 入口
+└── index.css                     # 全局样式 + .markdown-body 最小集合
+
+────────────────────────────────────────────────────────────────────
+关键依赖（package.json 摘录）
+- react 19 / react-router-dom 7
+- @tanstack/react-query 5            服务端状态
+- zustand 5                          全局态（auth）
+- axios 1                            HTTP
+- react-hook-form 7 + zod 4 + @hookform/resolvers
+- shadcn-ui + radix-ui + tailwindcss 4
+- lucide-react / sonner / clsx / tailwind-merge / tw-animate-css
+- react-markdown + remark-gfm        AI 回复 Markdown 渲染
+
+────────────────────────────────────────────────────────────────────
+关键链路说明
+
+[1] AI 流式对话
+  - 走原生 fetch（非 axios），因为响应是 text/event-stream，axios 拦截器会按 Result 解包
+  - URL: POST /api/ai/chat/stream，事件: start / delta / done / error
+  - 本地 messages 数组承担"乐观/流式"中间态，seededRef 保证流式新建会话时不被
+    后端 history fetch 回灌覆盖
+
+[2] 资料库下载（二进制）
+  - api/repo.ts#downloadRepoFile 用 fetch + Authorization 取 blob → ObjectURL → <a download>
+  - 同样为了绕过 axios 的 JSON 解包
+
+[3] 上传
+  - 走 axios，Content-Type: multipart/form-data
+  - 前端先卡 100MB；管理员可见上传按钮，学生只能浏览/下载

@@ -1,0 +1,24 @@
+云厂商：京东云
+	实例规格：2C / 4G / SSD 60G
+	系统：Ubuntu 24.04 LTS (64位, UEFI)
+	公网IP：<SERVER_PUBLIC_IP>
+	登录账户：root
+	密码：<SERVER_ROOT_PASSWORD>
+	开放环境自定义登录：ssh poosh
+
+ufw防火墙开放端口：22 / 80 / 443 / 3389（含 v6）
+
+Docker：
+	Docker version 29.1.5
+	Docker Compose version v5.0.2
+
+项目文件位置：~/studypilot-server
+目录结构：
+studypilot-server
+	.env                  // 含数据库等密码，勿入库
+	docker-compose.yml
+	/dockerpackage        // 服务器拉取不到镜像，需 SCP 镜像到此处，安装完可删
+	/postgres             // 用户名：studypilot，密码：<DB_PASSWORD>
+	/redis
+
+说明：真实凭证见本地 Document/服务器配置.txt（已 .gitignore，不提交）。

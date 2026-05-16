@@ -1,0 +1,139 @@
+用户表 sys_user
+id 主键
+username 登录用户名
+password_hash 密码哈希
+nickname 显示昵称
+email 邮箱
+phone 手机号
+avatar_url 头像
+role 角色：student/admin
+status 状态：active/disabled
+bio 简介
+last_login_at
+created_at
+updated_at
+deleted_at
+extra
+
+课程资料表 course_material
+id
+title
+summary
+course_name
+category
+source_type：manual/upload/url
+source_url
+content
+tags（文本数组）
+status：draft/published/archived
+created_by
+published_at
+created_at
+updated_at
+deleted_at
+extra
+
+资料切片表 material_chunk
+id
+material_id
+chunk_index
+content
+token_count
+keywords
+embedding_model      实际使用的模型 / 接入点 ID（如 ep-20260514194915-twf88）
+embedding_vector_id  外部向量库引用（已弃用，pgvector 直接存向量到 embedding 列）
+embedding            vector(2048)  pgvector 列，存储豆包多模态 embedding 的 2048 维向量
+created_at
+updated_at
+extra
+
+依赖扩展：
+- pgvector 0.8.x（PostgreSQL 16，镜像使用 pgvector/pgvector:pg16）
+- 数据库初始化需执行：CREATE EXTENSION IF NOT EXISTS vector;
+- 当前未建 ANN 索引（2048 维超过 ivfflat / hnsw 的 2000 维上限，
+  毕设量级顺序扫描即可；后续扩容可考虑 halfvec + hnsw）
+
+AI会话表 ai_chat_session
+id
+user_id
+title
+chat_mode：chat/rag
+status：active/archived
+system_prompt
+model_name
+last_message_at
+created_at
+updated_at
+extra
+
+AI消息表 ai_chat_message
+id
+session_id
+user_id
+role：system/user/assistant/tool
+content
+content_type：text/markdown/json
+message_order
+prompt_tokens
+completion_tokens
+total_tokens
+latency_ms
+model_name
+rag_enabled
+source_material_ids（bigint[]）
+status
+created_at
+updated_at
+extra
+
+社区帖子表 community_post
+id
+user_id
+title
+content
+content_type
+summary
+tags
+view_count
+like_count
+comment_count
+is_pinned
+status
+created_at
+updated_at
+deleted_at
+extra
+
+社区评论表 community_comment
+id
+post_id
+user_id
+parent_id
+reply_to_user_id
+content
+status
+like_count
+created_at
+updated_at
+deleted_at
+extra
+
+资料库节点表 file_node（独立资料库的目录树）
+id 主键
+parent_id 父节点ID（NULL 表示根目录）
+name 显示名（文件名 / 文件夹名）
+node_type 节点类型：folder/file
+storage_bucket 对象存储桶名（仅文件填）
+storage_key 对象存储 key（仅文件填）
+content_type MIME 类型（仅文件填）
+size_bytes 文件大小（字节，仅文件填）
+checksum 文件校验和（预留，可选）
+depth 当前节点深度（根=0，最大 10）
+created_by 创建者 ID
+created_at
+updated_at
+deleted_at （软删，7 天后由后台任务清理 OSS 对象）
+extra
+
+
+

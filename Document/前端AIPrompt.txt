@@ -1,0 +1,1 @@
+使用中文和我交流，这是个前后端全栈项目，参考根目录下\Document下的文档了解项目内容，OpenAPI导出的API文档是\Document\APIDoc.json，参考前端设计文档和初始化内容了解项目结构，前端项目根目录是“\Frontend\studypilot-web”，后续开发都在这个项目目录下进行

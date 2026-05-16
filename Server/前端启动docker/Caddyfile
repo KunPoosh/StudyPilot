@@ -1,0 +1,11 @@
+:80 {
+    encode gzip zstd
+
+    handle /api/* {
+        reverse_proxy studypilot-backend:8080
+    }
+
+    root * /srv/frontend
+    try_files {path} /index.html
+    file_server
+}

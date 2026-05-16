@@ -1,0 +1,6454 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "StudyPilot API",
+    "description": "智能伴学平台接口文档",
+    "version": "1.0"
+  },
+  "servers": [
+    {
+      "url": "http://localhost:8080",
+      "description": "Generated server url"
+    }
+  ],
+  "security": [
+    {
+      "Bearer Token": []
+    }
+  ],
+  "tags": [
+    {
+      "name": "用户管理",
+      "description": "用户相关接口"
+    },
+    {
+      "name": "AI会话管理",
+      "description": "AI会话相关接口"
+    },
+    {
+      "name": "社区评论管理",
+      "description": "社区评论相关接口"
+    },
+    {
+      "name": "认证管理",
+      "description": "登录和注册接口"
+    },
+    {
+      "name": "课程资料管理",
+      "description": "课程资料相关接口"
+    },
+    {
+      "name": "AI消息管理",
+      "description": "AI聊天消息相关接口"
+    },
+    {
+      "name": "课程单元管理",
+      "description": "课程单元相关接口"
+    },
+    {
+      "name": "作业管理",
+      "description": "作业相关接口"
+    },
+    {
+      "name": "作业提交管理",
+      "description": "作业提交记录相关接口"
+    },
+    {
+      "name": "课程管理",
+      "description": "课程相关接口"
+    },
+    {
+      "name": "资料切片管理",
+      "description": "资料切片相关接口"
+    },
+    {
+      "name": "社区帖子管理",
+      "description": "社区帖子相关接口"
+    },
+    {
+      "name": "课时管理",
+      "description": "课时相关接口"
+    },
+    {
+      "name": "知识点管理",
+      "description": "知识点相关接口"
+    },
+    {
+      "name": "题库管理",
+      "description": "题库题目相关接口"
+    }
+  ],
+  "paths": {
+    "/api/users/{id}": {
+      "get": {
+        "tags": [
+          "用户管理"
+        ],
+        "summary": "根据ID查询用户",
+        "operationId": "getById",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultSysUser"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "用户管理"
+        ],
+        "summary": "更新用户",
+        "operationId": "update",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UserUpdateDTO"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultSysUser"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "用户管理"
+        ],
+        "summary": "删除用户",
+        "operationId": "delete",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultVoid"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/submissions/{id}": {
+      "get": {
+        "tags": [
+          "作业提交管理"
+        ],
+        "summary": "根据ID查询提交记录",
+        "operationId": "getById_1",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultAssignmentSubmission"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "作业提交管理"
+        ],
+        "summary": "更新提交记录",
+        "operationId": "update_1",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AssignmentSubmissionUpdateDTO"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultAssignmentSubmission"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "作业提交管理"
+        ],
+        "summary": "删除提交记录",
+        "operationId": "delete_1",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultVoid"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/questions/{id}": {
+      "get": {
+        "tags": [
+          "题库管理"
+        ],
+        "summary": "根据ID查询题目",
+        "operationId": "getById_2",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultQuestion"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "题库管理"
+        ],
+        "summary": "更新题目",
+        "operationId": "update_2",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/QuestionUpdateDTO"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultQuestion"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "题库管理"
+        ],
+        "summary": "删除题目",
+        "operationId": "delete_2",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultVoid"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/posts/{id}": {
+      "get": {
+        "tags": [
+          "社区帖子管理"
+        ],
+        "summary": "根据ID查询帖子",
+        "operationId": "getById_3",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultCommunityPost"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "社区帖子管理"
+        ],
+        "summary": "更新帖子",
+        "operationId": "update_3",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CommunityPostUpdateDTO"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultCommunityPost"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "社区帖子管理"
+        ],
+        "summary": "删除帖子",
+        "operationId": "delete_3",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultVoid"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/materials/{id}": {
+      "get": {
+        "tags": [
+          "课程资料管理"
+        ],
+        "summary": "根据ID查询课程资料",
+        "operationId": "getById_4",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultCourseMaterial"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "课程资料管理"
+        ],
+        "summary": "更新课程资料",
+        "operationId": "update_4",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CourseMaterialUpdateDTO"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultCourseMaterial"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "课程资料管理"
+        ],
+        "summary": "删除课程资料",
+        "operationId": "delete_4",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultVoid"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/knowledge-points/{id}": {
+      "get": {
+        "tags": [
+          "知识点管理"
+        ],
+        "summary": "根据ID查询知识点",
+        "operationId": "getById_5",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultKnowledgePoint"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "知识点管理"
+        ],
+        "summary": "更新知识点",
+        "operationId": "update_5",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/KnowledgePointUpdateDTO"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultKnowledgePoint"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "知识点管理"
+        ],
+        "summary": "删除知识点",
+        "operationId": "delete_5",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultVoid"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/courses/{id}": {
+      "get": {
+        "tags": [
+          "课程管理"
+        ],
+        "summary": "根据ID查询课程",
+        "operationId": "getById_6",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultCourse"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "课程管理"
+        ],
+        "summary": "更新课程",
+        "operationId": "update_6",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CourseUpdateDTO"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultCourse"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "课程管理"
+        ],
+        "summary": "删除课程",
+        "operationId": "delete_6",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultVoid"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/course-units/{id}": {
+      "get": {
+        "tags": [
+          "课程单元管理"
+        ],
+        "summary": "根据ID查询单元",
+        "operationId": "getById_7",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultCourseUnit"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "课程单元管理"
+        ],
+        "summary": "更新单元",
+        "operationId": "update_7",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CourseUnitUpdateDTO"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultCourseUnit"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "课程单元管理"
+        ],
+        "summary": "删除单元",
+        "operationId": "delete_7",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultVoid"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/course-lessons/{id}": {
+      "get": {
+        "tags": [
+          "课时管理"
+        ],
+        "summary": "根据ID查询课时",
+        "operationId": "getById_8",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultCourseLesson"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "课时管理"
+        ],
+        "summary": "更新课时",
+        "operationId": "update_8",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CourseLessonUpdateDTO"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultCourseLesson"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "课时管理"
+        ],
+        "summary": "删除课时",
+        "operationId": "delete_8",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultVoid"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/comments/{id}": {
+      "get": {
+        "tags": [
+          "社区评论管理"
+        ],
+        "summary": "根据ID查询评论",
+        "operationId": "getById_9",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultCommunityComment"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "社区评论管理"
+        ],
+        "summary": "更新评论",
+        "operationId": "update_9",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CommunityCommentUpdateDTO"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultCommunityComment"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "社区评论管理"
+        ],
+        "summary": "删除评论",
+        "operationId": "delete_9",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultVoid"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/chunks/{id}": {
+      "get": {
+        "tags": [
+          "资料切片管理"
+        ],
+        "summary": "根据ID查询资料切片",
+        "operationId": "getById_10",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultMaterialChunk"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "资料切片管理"
+        ],
+        "summary": "更新资料切片",
+        "operationId": "update_10",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MaterialChunkUpdateDTO"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultMaterialChunk"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "资料切片管理"
+        ],
+        "summary": "删除资料切片",
+        "operationId": "delete_10",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultVoid"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/chat-sessions/{id}": {
+      "get": {
+        "tags": [
+          "AI会话管理"
+        ],
+        "summary": "根据ID查询AI会话",
+        "operationId": "getById_11",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultAiChatSession"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "AI会话管理"
+        ],
+        "summary": "更新AI会话",
+        "operationId": "update_11",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AiChatSessionUpdateDTO"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultAiChatSession"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "AI会话管理"
+        ],
+        "summary": "删除AI会话",
+        "operationId": "delete_11",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultVoid"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/chat-messages/{id}": {
+      "get": {
+        "tags": [
+          "AI消息管理"
+        ],
+        "summary": "根据ID查询AI消息",
+        "operationId": "getById_12",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultAiChatMessage"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "AI消息管理"
+        ],
+        "summary": "更新AI消息",
+        "operationId": "update_12",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AiChatMessageUpdateDTO"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultAiChatMessage"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "AI消息管理"
+        ],
+        "summary": "删除AI消息",
+        "operationId": "delete_12",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultVoid"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/assignments/{id}": {
+      "get": {
+        "tags": [
+          "作业管理"
+        ],
+        "summary": "根据ID查询作业",
+        "operationId": "getById_13",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultAssignment"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "作业管理"
+        ],
+        "summary": "更新作业",
+        "operationId": "update_13",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AssignmentUpdateDTO"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultAssignment"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "作业管理"
+        ],
+        "summary": "删除作业",
+        "operationId": "delete_13",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultVoid"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/users": {
+      "get": {
+        "tags": [
+          "用户管理"
+        ],
+        "summary": "获取全部用户",
+        "description": "返回系统中的全部用户列表",
+        "operationId": "listUsers",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultListSysUser"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "用户管理"
+        ],
+        "summary": "创建用户",
+        "operationId": "create",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UserCreateDTO"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultSysUser"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/submissions": {
+      "get": {
+        "tags": [
+          "作业提交管理"
+        ],
+        "summary": "根据作业ID查询全部提交记录",
+        "operationId": "listByAssignmentId",
+        "parameters": [
+          {
+            "name": "assignmentId",
+            "in": "query",
+            "description": "作业ID",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultListAssignmentSubmission"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "作业提交管理"
+        ],
+        "summary": "创建提交记录",
+        "operationId": "create_1",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AssignmentSubmissionCreateDTO"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultAssignmentSubmission"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/questions": {
+      "get": {
+        "tags": [
+          "题库管理"
+        ],
+        "summary": "获取全部题目",
+        "operationId": "listAll",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultListQuestion"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "题库管理"
+        ],
+        "summary": "创建题目",
+        "operationId": "create_2",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/QuestionCreateDTO"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultQuestion"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/posts": {
+      "get": {
+        "tags": [
+          "社区帖子管理"
+        ],
+        "summary": "获取全部帖子",
+        "operationId": "listAll_1",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultListCommunityPost"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "社区帖子管理"
+        ],
+        "summary": "创建帖子",
+        "operationId": "create_3",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CommunityPostCreateDTO"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultCommunityPost"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/materials": {
+      "get": {
+        "tags": [
+          "课程资料管理"
+        ],
+        "summary": "获取全部课程资料",
+        "operationId": "listAll_2",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultListCourseMaterial"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "课程资料管理"
+        ],
+        "summary": "创建课程资料",
+        "operationId": "create_4",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CourseMaterialCreateDTO"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultCourseMaterial"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/knowledge-points": {
+      "get": {
+        "tags": [
+          "知识点管理"
+        ],
+        "summary": "获取全部知识点",
+        "operationId": "listAll_3",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultListKnowledgePoint"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "知识点管理"
+        ],
+        "summary": "创建知识点",
+        "operationId": "create_5",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/KnowledgePointCreateDTO"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultKnowledgePoint"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/courses": {
+      "get": {
+        "tags": [
+          "课程管理"
+        ],
+        "summary": "获取全部课程",
+        "operationId": "listAll_4",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultListCourse"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "课程管理"
+        ],
+        "summary": "创建课程",
+        "operationId": "create_6",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CourseCreateDTO"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultCourse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/course-units": {
+      "get": {
+        "tags": [
+          "课程单元管理"
+        ],
+        "summary": "根据课程ID查询单元列表",
+        "operationId": "listByCourseId",
+        "parameters": [
+          {
+            "name": "courseId",
+            "in": "query",
+            "description": "课程ID",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultListCourseUnit"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "课程单元管理"
+        ],
+        "summary": "创建单元",
+        "operationId": "create_7",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CourseUnitCreateDTO"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultCourseUnit"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/course-lessons": {
+      "get": {
+        "tags": [
+          "课时管理"
+        ],
+        "summary": "根据单元ID查询课时列表",
+        "operationId": "listByUnitId",
+        "parameters": [
+          {
+            "name": "unitId",
+            "in": "query",
+            "description": "单元ID",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultListCourseLesson"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "课时管理"
+        ],
+        "summary": "创建课时",
+        "operationId": "create_8",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CourseLessonCreateDTO"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultCourseLesson"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/comments": {
+      "get": {
+        "tags": [
+          "社区评论管理"
+        ],
+        "summary": "获取全部评论",
+        "operationId": "listAll_5",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultListCommunityComment"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "社区评论管理"
+        ],
+        "summary": "创建评论",
+        "operationId": "create_9",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CommunityCommentCreateDTO"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultCommunityComment"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/chunks": {
+      "get": {
+        "tags": [
+          "资料切片管理"
+        ],
+        "summary": "获取全部资料切片",
+        "operationId": "listAll_6",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultListMaterialChunk"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "资料切片管理"
+        ],
+        "summary": "创建资料切片",
+        "operationId": "create_10",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MaterialChunkCreateDTO"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultMaterialChunk"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/chat-sessions": {
+      "get": {
+        "tags": [
+          "AI会话管理"
+        ],
+        "summary": "获取全部AI会话",
+        "operationId": "listAll_7",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultListAiChatSession"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "AI会话管理"
+        ],
+        "summary": "创建AI会话",
+        "operationId": "create_11",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AiChatSessionCreateDTO"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultAiChatSession"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/chat-messages": {
+      "get": {
+        "tags": [
+          "AI消息管理"
+        ],
+        "summary": "获取全部AI消息",
+        "operationId": "listAll_8",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultListAiChatMessage"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "AI消息管理"
+        ],
+        "summary": "创建AI消息",
+        "operationId": "create_12",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AiChatMessageCreateDTO"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultAiChatMessage"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/auth/register": {
+      "post": {
+        "tags": [
+          "认证管理"
+        ],
+        "summary": "用户注册",
+        "description": "注册新用户",
+        "operationId": "register",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UserCreateDTO"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultSysUser"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/auth/login": {
+      "post": {
+        "tags": [
+          "认证管理"
+        ],
+        "summary": "用户登录",
+        "description": "通过用户名和密码登录，返回JWT令牌",
+        "operationId": "login",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LoginDTO"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultLoginResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/assignments": {
+      "get": {
+        "tags": [
+          "作业管理"
+        ],
+        "summary": "获取全部作业",
+        "operationId": "listAll_9",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultListAssignment"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "作业管理"
+        ],
+        "summary": "创建作业",
+        "operationId": "create_13",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AssignmentCreateDTO"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultAssignment"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/users/page": {
+      "get": {
+        "tags": [
+          "用户管理"
+        ],
+        "summary": "分页查询用户",
+        "description": "按分页参数查询用户列表",
+        "operationId": "pageUsers",
+        "parameters": [
+          {
+            "name": "query",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/PageQuery"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultPageResultSysUser"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/submissions/page": {
+      "get": {
+        "tags": [
+          "作业提交管理"
+        ],
+        "summary": "根据作业ID分页查询提交记录",
+        "operationId": "pageByAssignmentId",
+        "parameters": [
+          {
+            "name": "assignmentId",
+            "in": "query",
+            "description": "作业ID",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "query",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/PageQuery"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultPageResultAssignmentSubmission"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/submissions/by-user": {
+      "get": {
+        "tags": [
+          "作业提交管理"
+        ],
+        "summary": "根据作业ID和用户ID查询提交记录",
+        "operationId": "getByAssignmentAndUser",
+        "parameters": [
+          {
+            "name": "assignmentId",
+            "in": "query",
+            "description": "作业ID",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "userId",
+            "in": "query",
+            "description": "用户ID",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultAssignmentSubmission"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/questions/page": {
+      "get": {
+        "tags": [
+          "题库管理"
+        ],
+        "summary": "分页查询题目（支持筛选）",
+        "operationId": "page",
+        "parameters": [
+          {
+            "name": "query",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/PageQuery"
+            }
+          },
+          {
+            "name": "type",
+            "in": "query",
+            "description": "题目类型: single_choice, multiple_choice, fill_blank, short_answer",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "difficulty",
+            "in": "query",
+            "description": "难度: easy, medium, hard",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "courseName",
+            "in": "query",
+            "description": "所属课程",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "description": "状态: published, draft, archived",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultPageResultQuestion"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/posts/page": {
+      "get": {
+        "tags": [
+          "社区帖子管理"
+        ],
+        "summary": "分页查询帖子",
+        "operationId": "page_1",
+        "parameters": [
+          {
+            "name": "query",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/PageQuery"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultPageResultCommunityPost"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/materials/page": {
+      "get": {
+        "tags": [
+          "课程资料管理"
+        ],
+        "summary": "分页查询课程资料",
+        "operationId": "page_2",
+        "parameters": [
+          {
+            "name": "query",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/PageQuery"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultPageResultCourseMaterial"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/knowledge-points/page": {
+      "get": {
+        "tags": [
+          "知识点管理"
+        ],
+        "summary": "分页查询知识点（支持筛选）",
+        "operationId": "page_3",
+        "parameters": [
+          {
+            "name": "query",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/PageQuery"
+            }
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "description": "状态: published, draft, archived",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "courseName",
+            "in": "query",
+            "description": "所属课程名",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultPageResultKnowledgePoint"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/courses/page": {
+      "get": {
+        "tags": [
+          "课程管理"
+        ],
+        "summary": "分页查询课程（支持筛选）",
+        "operationId": "page_4",
+        "parameters": [
+          {
+            "name": "query",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/PageQuery"
+            }
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "description": "状态: draft, published, archived",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultPageResultCourse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/comments/post/{postId}": {
+      "get": {
+        "tags": [
+          "社区评论管理"
+        ],
+        "summary": "根据帖子ID查询评论列表",
+        "operationId": "getByPostId",
+        "parameters": [
+          {
+            "name": "postId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultListCommunityComment"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/comments/page": {
+      "get": {
+        "tags": [
+          "社区评论管理"
+        ],
+        "summary": "分页查询评论",
+        "operationId": "page_5",
+        "parameters": [
+          {
+            "name": "query",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/PageQuery"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultPageResultCommunityComment"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/chunks/page": {
+      "get": {
+        "tags": [
+          "资料切片管理"
+        ],
+        "summary": "分页查询资料切片",
+        "operationId": "page_6",
+        "parameters": [
+          {
+            "name": "query",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/PageQuery"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultPageResultMaterialChunk"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/chunks/material/{materialId}": {
+      "get": {
+        "tags": [
+          "资料切片管理"
+        ],
+        "summary": "根据资料ID查询切片列表",
+        "operationId": "getByMaterialId",
+        "parameters": [
+          {
+            "name": "materialId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultListMaterialChunk"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/chat-sessions/user/{userId}": {
+      "get": {
+        "tags": [
+          "AI会话管理"
+        ],
+        "summary": "根据用户ID查询AI会话列表",
+        "operationId": "getByUserId",
+        "parameters": [
+          {
+            "name": "userId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultListAiChatSession"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/chat-sessions/page": {
+      "get": {
+        "tags": [
+          "AI会话管理"
+        ],
+        "summary": "分页查询AI会话",
+        "operationId": "page_7",
+        "parameters": [
+          {
+            "name": "query",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/PageQuery"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultPageResultAiChatSession"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/chat-messages/session/{sessionId}": {
+      "get": {
+        "tags": [
+          "AI消息管理"
+        ],
+        "summary": "根据会话ID查询消息列表",
+        "operationId": "getBySessionId",
+        "parameters": [
+          {
+            "name": "sessionId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultListAiChatMessage"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/chat-messages/page": {
+      "get": {
+        "tags": [
+          "AI消息管理"
+        ],
+        "summary": "分页查询AI消息",
+        "operationId": "page_8",
+        "parameters": [
+          {
+            "name": "query",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/PageQuery"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultPageResultAiChatMessage"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/assignments/page": {
+      "get": {
+        "tags": [
+          "作业管理"
+        ],
+        "summary": "分页查询作业（支持筛选）",
+        "operationId": "page_9",
+        "parameters": [
+          {
+            "name": "query",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/PageQuery"
+            }
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "description": "状态: draft, published, closed",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "courseName",
+            "in": "query",
+            "description": "所属课程",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "courseId",
+            "in": "query",
+            "description": "关联课程ID",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultPageResultAssignment"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "UserUpdateDTO": {
+        "type": "object",
+        "description": "用户更新参数",
+        "properties": {
+          "nickname": {
+            "type": "string",
+            "description": "昵称",
+            "example": "小明",
+            "maxLength": 64,
+            "minLength": 0
+          },
+          "email": {
+            "type": "string",
+            "description": "邮箱",
+            "example": "student@test.com"
+          },
+          "phone": {
+            "type": "string",
+            "description": "手机号",
+            "example": 13800000000
+          },
+          "avatarUrl": {
+            "type": "string",
+            "description": "头像URL"
+          },
+          "role": {
+            "type": "string",
+            "description": "角色",
+            "example": "student"
+          },
+          "status": {
+            "type": "string",
+            "description": "用户状态",
+            "example": "active"
+          },
+          "bio": {
+            "type": "string",
+            "description": "个人简介"
+          }
+        }
+      },
+      "ResultSysUser": {
+        "type": "object",
+        "description": "统一接口返回结构",
+        "properties": {
+          "code": {
+            "type": "integer",
+            "format": "int32",
+            "description": "返回码",
+            "example": 0
+          },
+          "message": {
+            "type": "string",
+            "description": "提示信息",
+            "example": "success"
+          },
+          "data": {
+            "$ref": "#/components/schemas/SysUser",
+            "description": "返回数据"
+          }
+        }
+      },
+      "SysUser": {
+        "type": "object",
+        "description": "系统用户",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int64",
+            "description": "用户ID",
+            "example": 1
+          },
+          "username": {
+            "type": "string",
+            "description": "用户名",
+            "example": "admin"
+          },
+          "nickname": {
+            "type": "string",
+            "description": "昵称",
+            "example": "管理员"
+          },
+          "email": {
+            "type": "string",
+            "description": "邮箱",
+            "example": "admin@test.com"
+          },
+          "phone": {
+            "type": "string",
+            "description": "手机号",
+            "example": 13800000000
+          },
+          "avatarUrl": {
+            "type": "string",
+            "description": "头像URL"
+          },
+          "role": {
+            "type": "string",
+            "description": "角色",
+            "example": "student"
+          },
+          "status": {
+            "type": "string",
+            "description": "用户状态",
+            "example": "active"
+          },
+          "bio": {
+            "type": "string",
+            "description": "个人简介"
+          },
+          "lastLoginAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "最后登录时间"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "创建时间"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "更新时间"
+          },
+          "deletedAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "删除时间"
+          },
+          "extra": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "object"
+            },
+            "description": "扩展信息"
+          }
+        }
+      },
+      "AssignmentSubmissionUpdateDTO": {
+        "type": "object",
+        "description": "作业提交更新参数",
+        "properties": {
+          "answers": {
+            "type": "array",
+            "description": "作答详情, JSON数组: [{\"questionId\":1,\"answer\":\"A\",\"score\":10,\"correct\":true}, ...]",
+            "items": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "object"
+              }
+            }
+          },
+          "totalScore": {
+            "type": "integer",
+            "format": "int32",
+            "description": "总得分"
+          },
+          "status": {
+            "type": "string",
+            "description": "状态: in_progress, submitted, graded",
+            "example": "submitted"
+          },
+          "submittedAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "提交时间"
+          }
+        }
+      },
+      "AssignmentSubmission": {
+        "type": "object",
+        "description": "作业提交记录",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int64",
+            "description": "提交记录ID",
+            "example": 1
+          },
+          "assignmentId": {
+            "type": "integer",
+            "format": "int64",
+            "description": "关联作业ID"
+          },
+          "userId": {
+            "type": "integer",
+            "format": "int64",
+            "description": "作答用户ID"
+          },
+          "answers": {
+            "type": "array",
+            "description": "作答详情, JSON数组: [{\"questionId\":1,\"answer\":\"A\",\"score\":10,\"correct\":true}, ...]",
+            "items": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "object"
+              }
+            }
+          },
+          "totalScore": {
+            "type": "integer",
+            "format": "int32",
+            "description": "总得分(批改后填入)"
+          },
+          "status": {
+            "type": "string",
+            "description": "状态: in_progress, submitted, graded",
+            "example": "in_progress"
+          },
+          "submittedAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "提交时间"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "创建时间"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "更新时间"
+          },
+          "extra": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "object"
+            },
+            "description": "扩展信息"
+          }
+        }
+      },
+      "ResultAssignmentSubmission": {
+        "type": "object",
+        "description": "统一接口返回结构",
+        "properties": {
+          "code": {
+            "type": "integer",
+            "format": "int32",
+            "description": "返回码",
+            "example": 0
+          },
+          "message": {
+            "type": "string",
+            "description": "提示信息",
+            "example": "success"
+          },
+          "data": {
+            "$ref": "#/components/schemas/AssignmentSubmission",
+            "description": "返回数据"
+          }
+        }
+      },
+      "QuestionUpdateDTO": {
+        "type": "object",
+        "description": "题目更新参数",
+        "properties": {
+          "type": {
+            "type": "string",
+            "description": "题目类型: single_choice, multiple_choice, fill_blank, short_answer",
+            "example": "single_choice"
+          },
+          "difficulty": {
+            "type": "string",
+            "description": "难度: easy, medium, hard",
+            "example": "medium"
+          },
+          "stem": {
+            "type": "string",
+            "description": "题干"
+          },
+          "options": {
+            "type": "array",
+            "description": "选项(选择题), JSON数组格式: [{\"label\":\"A\",\"content\":\"选项内容\"}, ...]",
+            "items": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "string"
+              }
+            }
+          },
+          "answer": {
+            "type": "string",
+            "description": "答案"
+          },
+          "explanation": {
+            "type": "string",
+            "description": "解析"
+          },
+          "courseName": {
+            "type": "string",
+            "description": "所属课程",
+            "example": "软件测试"
+          },
+          "category": {
+            "type": "string",
+            "description": "分类/章节",
+            "example": "单元测试"
+          },
+          "tags": {
+            "type": "array",
+            "description": "标签",
+            "items": {
+              "type": "string"
+            }
+          },
+          "status": {
+            "type": "string",
+            "description": "状态: published, draft, archived",
+            "example": "published"
+          }
+        }
+      },
+      "Question": {
+        "type": "object",
+        "description": "题库题目",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int64",
+            "description": "题目ID",
+            "example": 1
+          },
+          "type": {
+            "type": "string",
+            "description": "题目类型: single_choice, multiple_choice, fill_blank, short_answer",
+            "example": "single_choice"
+          },
+          "difficulty": {
+            "type": "string",
+            "description": "难度: easy, medium, hard",
+            "example": "medium"
+          },
+          "stem": {
+            "type": "string",
+            "description": "题干"
+          },
+          "options": {
+            "type": "array",
+            "description": "选项(选择题), JSON数组格式: [{\"label\":\"A\",\"content\":\"选项内容\"}, ...]",
+            "items": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "string"
+              }
+            }
+          },
+          "answer": {
+            "type": "string",
+            "description": "答案: 单选题存选项标识如A, 多选题存A,B,D, 填空题存答案文本, 简答题存参考答案"
+          },
+          "explanation": {
+            "type": "string",
+            "description": "解析"
+          },
+          "courseName": {
+            "type": "string",
+            "description": "所属课程",
+            "example": "软件测试"
+          },
+          "category": {
+            "type": "string",
+            "description": "分类/章节",
+            "example": "单元测试"
+          },
+          "tags": {
+            "type": "array",
+            "description": "标签",
+            "items": {
+              "type": "string"
+            }
+          },
+          "status": {
+            "type": "string",
+            "description": "状态: published, draft, archived",
+            "example": "published"
+          },
+          "createdBy": {
+            "type": "integer",
+            "format": "int64",
+            "description": "创建者ID"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "创建时间"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "更新时间"
+          },
+          "deletedAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "删除时间"
+          },
+          "extra": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "object"
+            },
+            "description": "扩展信息"
+          }
+        }
+      },
+      "ResultQuestion": {
+        "type": "object",
+        "description": "统一接口返回结构",
+        "properties": {
+          "code": {
+            "type": "integer",
+            "format": "int32",
+            "description": "返回码",
+            "example": 0
+          },
+          "message": {
+            "type": "string",
+            "description": "提示信息",
+            "example": "success"
+          },
+          "data": {
+            "$ref": "#/components/schemas/Question",
+            "description": "返回数据"
+          }
+        }
+      },
+      "CommunityPostUpdateDTO": {
+        "type": "object",
+        "description": "社区帖子更新参数",
+        "properties": {
+          "title": {
+            "type": "string",
+            "description": "标题",
+            "example": "关于软件工程的讨论"
+          },
+          "content": {
+            "type": "string",
+            "description": "内容"
+          },
+          "contentType": {
+            "type": "string",
+            "description": "内容类型",
+            "example": "markdown"
+          },
+          "summary": {
+            "type": "string",
+            "description": "摘要"
+          },
+          "tags": {
+            "type": "array",
+            "description": "标签",
+            "items": {
+              "type": "string"
+            }
+          },
+          "isPinned": {
+            "type": "boolean",
+            "description": "是否置顶"
+          },
+          "status": {
+            "type": "string",
+            "description": "状态",
+            "example": "published"
+          }
+        }
+      },
+      "CommunityPost": {
+        "type": "object",
+        "description": "社区帖子",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int64",
+            "description": "帖子ID",
+            "example": 1
+          },
+          "userId": {
+            "type": "integer",
+            "format": "int64",
+            "description": "用户ID"
+          },
+          "title": {
+            "type": "string",
+            "description": "标题",
+            "example": "关于软件工程的讨论"
+          },
+          "content": {
+            "type": "string",
+            "description": "内容"
+          },
+          "contentType": {
+            "type": "string",
+            "description": "内容类型",
+            "example": "markdown"
+          },
+          "summary": {
+            "type": "string",
+            "description": "摘要"
+          },
+          "tags": {
+            "type": "array",
+            "description": "标签",
+            "items": {
+              "type": "string"
+            }
+          },
+          "viewCount": {
+            "type": "integer",
+            "format": "int32",
+            "description": "浏览数"
+          },
+          "likeCount": {
+            "type": "integer",
+            "format": "int32",
+            "description": "点赞数"
+          },
+          "commentCount": {
+            "type": "integer",
+            "format": "int32",
+            "description": "评论数"
+          },
+          "isPinned": {
+            "type": "boolean",
+            "description": "是否置顶"
+          },
+          "status": {
+            "type": "string",
+            "description": "状态",
+            "example": "published"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "创建时间"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "更新时间"
+          },
+          "deletedAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "删除时间"
+          },
+          "extra": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "object"
+            },
+            "description": "扩展信息"
+          }
+        }
+      },
+      "ResultCommunityPost": {
+        "type": "object",
+        "description": "统一接口返回结构",
+        "properties": {
+          "code": {
+            "type": "integer",
+            "format": "int32",
+            "description": "返回码",
+            "example": 0
+          },
+          "message": {
+            "type": "string",
+            "description": "提示信息",
+            "example": "success"
+          },
+          "data": {
+            "$ref": "#/components/schemas/CommunityPost",
+            "description": "返回数据"
+          }
+        }
+      },
+      "CourseMaterialUpdateDTO": {
+        "type": "object",
+        "description": "课程资料更新参数",
+        "properties": {
+          "title": {
+            "type": "string",
+            "description": "标题",
+            "example": "软件工程导论"
+          },
+          "summary": {
+            "type": "string",
+            "description": "摘要"
+          },
+          "courseName": {
+            "type": "string",
+            "description": "课程名称",
+            "example": "软件工程"
+          },
+          "category": {
+            "type": "string",
+            "description": "分类",
+            "example": "理论基础"
+          },
+          "sourceType": {
+            "type": "string",
+            "description": "来源类型",
+            "example": "manual"
+          },
+          "sourceUrl": {
+            "type": "string",
+            "description": "来源URL"
+          },
+          "content": {
+            "type": "string",
+            "description": "内容"
+          },
+          "tags": {
+            "type": "array",
+            "description": "标签",
+            "items": {
+              "type": "string"
+            }
+          },
+          "status": {
+            "type": "string",
+            "description": "状态",
+            "example": "published"
+          }
+        }
+      },
+      "CourseMaterial": {
+        "type": "object",
+        "description": "课程资料",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int64",
+            "description": "资料ID",
+            "example": 1
+          },
+          "title": {
+            "type": "string",
+            "description": "标题",
+            "example": "软件工程导论"
+          },
+          "summary": {
+            "type": "string",
+            "description": "摘要"
+          },
+          "courseName": {
+            "type": "string",
+            "description": "课程名称",
+            "example": "软件工程"
+          },
+          "category": {
+            "type": "string",
+            "description": "分类",
+            "example": "理论基础"
+          },
+          "sourceType": {
+            "type": "string",
+            "description": "来源类型",
+            "example": "manual"
+          },
+          "sourceUrl": {
+            "type": "string",
+            "description": "来源URL"
+          },
+          "content": {
+            "type": "string",
+            "description": "内容"
+          },
+          "tags": {
+            "type": "array",
+            "description": "标签",
+            "items": {
+              "type": "string"
+            }
+          },
+          "status": {
+            "type": "string",
+            "description": "状态",
+            "example": "draft"
+          },
+          "createdBy": {
+            "type": "integer",
+            "format": "int64",
+            "description": "创建者ID"
+          },
+          "publishedAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "发布时间"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "创建时间"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "更新时间"
+          },
+          "deletedAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "删除时间"
+          },
+          "extra": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "object"
+            },
+            "description": "扩展信息"
+          }
+        }
+      },
+      "ResultCourseMaterial": {
+        "type": "object",
+        "description": "统一接口返回结构",
+        "properties": {
+          "code": {
+            "type": "integer",
+            "format": "int32",
+            "description": "返回码",
+            "example": 0
+          },
+          "message": {
+            "type": "string",
+            "description": "提示信息",
+            "example": "success"
+          },
+          "data": {
+            "$ref": "#/components/schemas/CourseMaterial",
+            "description": "返回数据"
+          }
+        }
+      },
+      "KnowledgePointUpdateDTO": {
+        "type": "object",
+        "description": "知识点更新参数",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "知识点名称",
+            "example": "等价类划分"
+          },
+          "content": {
+            "type": "string",
+            "description": "知识点内容"
+          },
+          "courseName": {
+            "type": "string",
+            "description": "所属课程名",
+            "example": "软件测试"
+          },
+          "category": {
+            "type": "string",
+            "description": "分类",
+            "example": "黑盒测试"
+          },
+          "tags": {
+            "type": "array",
+            "description": "标签",
+            "items": {
+              "type": "string"
+            }
+          },
+          "status": {
+            "type": "string",
+            "description": "状态: published, draft, archived",
+            "example": "published"
+          }
+        }
+      },
+      "KnowledgePoint": {
+        "type": "object",
+        "description": "知识点",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int64",
+            "description": "知识点ID",
+            "example": 1
+          },
+          "name": {
+            "type": "string",
+            "description": "知识点名称",
+            "example": "等价类划分"
+          },
+          "content": {
+            "type": "string",
+            "description": "知识点内容"
+          },
+          "courseName": {
+            "type": "string",
+            "description": "所属课程名",
+            "example": "软件测试"
+          },
+          "category": {
+            "type": "string",
+            "description": "分类",
+            "example": "黑盒测试"
+          },
+          "tags": {
+            "type": "array",
+            "description": "标签",
+            "items": {
+              "type": "string"
+            }
+          },
+          "status": {
+            "type": "string",
+            "description": "状态: published, draft, archived",
+            "example": "published"
+          },
+          "createdBy": {
+            "type": "integer",
+            "format": "int64",
+            "description": "创建者ID"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "创建时间"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "更新时间"
+          },
+          "deletedAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "删除时间"
+          },
+          "extra": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "object"
+            },
+            "description": "扩展信息"
+          }
+        }
+      },
+      "ResultKnowledgePoint": {
+        "type": "object",
+        "description": "统一接口返回结构",
+        "properties": {
+          "code": {
+            "type": "integer",
+            "format": "int32",
+            "description": "返回码",
+            "example": 0
+          },
+          "message": {
+            "type": "string",
+            "description": "提示信息",
+            "example": "success"
+          },
+          "data": {
+            "$ref": "#/components/schemas/KnowledgePoint",
+            "description": "返回数据"
+          }
+        }
+      },
+      "CourseUpdateDTO": {
+        "type": "object",
+        "description": "课程更新参数",
+        "properties": {
+          "title": {
+            "type": "string",
+            "description": "课程名称",
+            "example": "软件测试"
+          },
+          "description": {
+            "type": "string",
+            "description": "课程介绍"
+          },
+          "coverUrl": {
+            "type": "string",
+            "description": "封面图URL"
+          },
+          "status": {
+            "type": "string",
+            "description": "状态: draft, published, archived",
+            "example": "published"
+          }
+        }
+      },
+      "Course": {
+        "type": "object",
+        "description": "课程",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int64",
+            "description": "课程ID",
+            "example": 1
+          },
+          "title": {
+            "type": "string",
+            "description": "课程名称",
+            "example": "软件测试"
+          },
+          "description": {
+            "type": "string",
+            "description": "课程介绍"
+          },
+          "coverUrl": {
+            "type": "string",
+            "description": "封面图URL"
+          },
+          "status": {
+            "type": "string",
+            "description": "状态: draft, published, archived",
+            "example": "draft"
+          },
+          "createdBy": {
+            "type": "integer",
+            "format": "int64",
+            "description": "创建者ID"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "创建时间"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "更新时间"
+          },
+          "deletedAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "删除时间"
+          },
+          "extra": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "object"
+            },
+            "description": "扩展信息"
+          }
+        }
+      },
+      "ResultCourse": {
+        "type": "object",
+        "description": "统一接口返回结构",
+        "properties": {
+          "code": {
+            "type": "integer",
+            "format": "int32",
+            "description": "返回码",
+            "example": 0
+          },
+          "message": {
+            "type": "string",
+            "description": "提示信息",
+            "example": "success"
+          },
+          "data": {
+            "$ref": "#/components/schemas/Course",
+            "description": "返回数据"
+          }
+        }
+      },
+      "CourseUnitUpdateDTO": {
+        "type": "object",
+        "description": "课程单元更新参数",
+        "properties": {
+          "title": {
+            "type": "string",
+            "description": "单元名称",
+            "example": "第一章 软件测试基础"
+          },
+          "description": {
+            "type": "string",
+            "description": "单元描述"
+          },
+          "sortOrder": {
+            "type": "integer",
+            "format": "int32",
+            "description": "排序序号",
+            "example": 0
+          }
+        }
+      },
+      "CourseUnit": {
+        "type": "object",
+        "description": "课程单元",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int64",
+            "description": "单元ID",
+            "example": 1
+          },
+          "courseId": {
+            "type": "integer",
+            "format": "int64",
+            "description": "所属课程ID"
+          },
+          "title": {
+            "type": "string",
+            "description": "单元名称",
+            "example": "第一章 软件测试基础"
+          },
+          "description": {
+            "type": "string",
+            "description": "单元描述"
+          },
+          "sortOrder": {
+            "type": "integer",
+            "format": "int32",
+            "description": "排序序号"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "创建时间"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "更新时间"
+          },
+          "extra": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "object"
+            },
+            "description": "扩展信息"
+          }
+        }
+      },
+      "ResultCourseUnit": {
+        "type": "object",
+        "description": "统一接口返回结构",
+        "properties": {
+          "code": {
+            "type": "integer",
+            "format": "int32",
+            "description": "返回码",
+            "example": 0
+          },
+          "message": {
+            "type": "string",
+            "description": "提示信息",
+            "example": "success"
+          },
+          "data": {
+            "$ref": "#/components/schemas/CourseUnit",
+            "description": "返回数据"
+          }
+        }
+      },
+      "CourseLessonUpdateDTO": {
+        "type": "object",
+        "description": "课时更新参数",
+        "properties": {
+          "title": {
+            "type": "string",
+            "description": "课时标题",
+            "example": 1.1
+          },
+          "content": {
+            "type": "string",
+            "description": "课时正文内容"
+          },
+          "questionIds": {
+            "type": "array",
+            "description": "题目ID数组",
+            "items": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          "knowledgePointIds": {
+            "type": "array",
+            "description": "知识点ID数组",
+            "items": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          "sortOrder": {
+            "type": "integer",
+            "format": "int32",
+            "description": "排序序号",
+            "example": 0
+          }
+        }
+      },
+      "CourseLesson": {
+        "type": "object",
+        "description": "课时",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int64",
+            "description": "课时ID",
+            "example": 1
+          },
+          "unitId": {
+            "type": "integer",
+            "format": "int64",
+            "description": "所属单元ID"
+          },
+          "title": {
+            "type": "string",
+            "description": "课时标题",
+            "example": 1.1
+          },
+          "content": {
+            "type": "string",
+            "description": "课时正文内容"
+          },
+          "questionIds": {
+            "type": "array",
+            "description": "题目ID数组(练习用, 不记录作答)",
+            "items": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          "knowledgePointIds": {
+            "type": "array",
+            "description": "知识点ID数组",
+            "items": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          "sortOrder": {
+            "type": "integer",
+            "format": "int32",
+            "description": "排序序号"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "创建时间"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "更新时间"
+          },
+          "extra": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "object"
+            },
+            "description": "扩展信息"
+          }
+        }
+      },
+      "ResultCourseLesson": {
+        "type": "object",
+        "description": "统一接口返回结构",
+        "properties": {
+          "code": {
+            "type": "integer",
+            "format": "int32",
+            "description": "返回码",
+            "example": 0
+          },
+          "message": {
+            "type": "string",
+            "description": "提示信息",
+            "example": "success"
+          },
+          "data": {
+            "$ref": "#/components/schemas/CourseLesson",
+            "description": "返回数据"
+          }
+        }
+      },
+      "CommunityCommentUpdateDTO": {
+        "type": "object",
+        "description": "社区评论更新参数",
+        "properties": {
+          "content": {
+            "type": "string",
+            "description": "评论内容"
+          },
+          "status": {
+            "type": "string",
+            "description": "状态",
+            "example": "published"
+          }
+        }
+      },
+      "CommunityComment": {
+        "type": "object",
+        "description": "社区评论",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int64",
+            "description": "评论ID",
+            "example": 1
+          },
+          "postId": {
+            "type": "integer",
+            "format": "int64",
+            "description": "帖子ID"
+          },
+          "userId": {
+            "type": "integer",
+            "format": "int64",
+            "description": "用户ID"
+          },
+          "parentId": {
+            "type": "integer",
+            "format": "int64",
+            "description": "父评论ID"
+          },
+          "replyToUserId": {
+            "type": "integer",
+            "format": "int64",
+            "description": "回复目标用户ID"
+          },
+          "content": {
+            "type": "string",
+            "description": "评论内容"
+          },
+          "status": {
+            "type": "string",
+            "description": "状态",
+            "example": "published"
+          },
+          "likeCount": {
+            "type": "integer",
+            "format": "int32",
+            "description": "点赞数"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "创建时间"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "更新时间"
+          },
+          "deletedAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "删除时间"
+          },
+          "extra": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "object"
+            },
+            "description": "扩展信息"
+          }
+        }
+      },
+      "ResultCommunityComment": {
+        "type": "object",
+        "description": "统一接口返回结构",
+        "properties": {
+          "code": {
+            "type": "integer",
+            "format": "int32",
+            "description": "返回码",
+            "example": 0
+          },
+          "message": {
+            "type": "string",
+            "description": "提示信息",
+            "example": "success"
+          },
+          "data": {
+            "$ref": "#/components/schemas/CommunityComment",
+            "description": "返回数据"
+          }
+        }
+      },
+      "MaterialChunkUpdateDTO": {
+        "type": "object",
+        "description": "资料切片更新参数",
+        "properties": {
+          "content": {
+            "type": "string",
+            "description": "切片内容"
+          },
+          "tokenCount": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Token数量"
+          },
+          "keywords": {
+            "type": "array",
+            "description": "关键词",
+            "items": {
+              "type": "string"
+            }
+          },
+          "embeddingModel": {
+            "type": "string",
+            "description": "嵌入模型"
+          },
+          "embeddingVectorId": {
+            "type": "string",
+            "description": "嵌入向量ID"
+          }
+        }
+      },
+      "MaterialChunk": {
+        "type": "object",
+        "description": "资料切片",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int64",
+            "description": "切片ID",
+            "example": 1
+          },
+          "materialId": {
+            "type": "integer",
+            "format": "int64",
+            "description": "资料ID"
+          },
+          "chunkIndex": {
+            "type": "integer",
+            "format": "int32",
+            "description": "切片序号"
+          },
+          "content": {
+            "type": "string",
+            "description": "切片内容"
+          },
+          "tokenCount": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Token数量"
+          },
+          "keywords": {
+            "type": "array",
+            "description": "关键词",
+            "items": {
+              "type": "string"
+            }
+          },
+          "embeddingModel": {
+            "type": "string",
+            "description": "嵌入模型"
+          },
+          "embeddingVectorId": {
+            "type": "string",
+            "description": "嵌入向量ID"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "创建时间"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "更新时间"
+          },
+          "extra": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "object"
+            },
+            "description": "扩展信息"
+          }
+        }
+      },
+      "ResultMaterialChunk": {
+        "type": "object",
+        "description": "统一接口返回结构",
+        "properties": {
+          "code": {
+            "type": "integer",
+            "format": "int32",
+            "description": "返回码",
+            "example": 0
+          },
+          "message": {
+            "type": "string",
+            "description": "提示信息",
+            "example": "success"
+          },
+          "data": {
+            "$ref": "#/components/schemas/MaterialChunk",
+            "description": "返回数据"
+          }
+        }
+      },
+      "AiChatSessionUpdateDTO": {
+        "type": "object",
+        "description": "AI会话更新参数",
+        "properties": {
+          "title": {
+            "type": "string",
+            "description": "会话标题",
+            "example": "软件工程问答"
+          },
+          "status": {
+            "type": "string",
+            "description": "状态",
+            "example": "archived"
+          },
+          "systemPrompt": {
+            "type": "string",
+            "description": "系统提示词"
+          },
+          "modelName": {
+            "type": "string",
+            "description": "模型名称"
+          }
+        }
+      },
+      "AiChatSession": {
+        "type": "object",
+        "description": "AI会话",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int64",
+            "description": "会话ID",
+            "example": 1
+          },
+          "userId": {
+            "type": "integer",
+            "format": "int64",
+            "description": "用户ID"
+          },
+          "title": {
+            "type": "string",
+            "description": "会话标题",
+            "example": "软件工程问答"
+          },
+          "chatMode": {
+            "type": "string",
+            "description": "会话模式",
+            "example": "chat"
+          },
+          "status": {
+            "type": "string",
+            "description": "状态",
+            "example": "active"
+          },
+          "systemPrompt": {
+            "type": "string",
+            "description": "系统提示词"
+          },
+          "modelName": {
+            "type": "string",
+            "description": "模型名称"
+          },
+          "lastMessageAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "最后消息时间"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "创建时间"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "更新时间"
+          },
+          "extra": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "object"
+            },
+            "description": "扩展信息"
+          }
+        }
+      },
+      "ResultAiChatSession": {
+        "type": "object",
+        "description": "统一接口返回结构",
+        "properties": {
+          "code": {
+            "type": "integer",
+            "format": "int32",
+            "description": "返回码",
+            "example": 0
+          },
+          "message": {
+            "type": "string",
+            "description": "提示信息",
+            "example": "success"
+          },
+          "data": {
+            "$ref": "#/components/schemas/AiChatSession",
+            "description": "返回数据"
+          }
+        }
+      },
+      "AiChatMessageUpdateDTO": {
+        "type": "object",
+        "description": "AI消息更新参数",
+        "properties": {
+          "content": {
+            "type": "string",
+            "description": "消息内容"
+          },
+          "status": {
+            "type": "string",
+            "description": "状态",
+            "example": "success"
+          },
+          "promptTokens": {
+            "type": "integer",
+            "format": "int32",
+            "description": "提示Token数"
+          },
+          "completionTokens": {
+            "type": "integer",
+            "format": "int32",
+            "description": "补全Token数"
+          },
+          "totalTokens": {
+            "type": "integer",
+            "format": "int32",
+            "description": "总Token数"
+          },
+          "latencyMs": {
+            "type": "integer",
+            "format": "int32",
+            "description": "延迟毫秒"
+          },
+          "sourceMaterialIds": {
+            "type": "array",
+            "description": "来源资料ID列表",
+            "items": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        }
+      },
+      "AiChatMessage": {
+        "type": "object",
+        "description": "AI聊天消息",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int64",
+            "description": "消息ID",
+            "example": 1
+          },
+          "sessionId": {
+            "type": "integer",
+            "format": "int64",
+            "description": "会话ID"
+          },
+          "userId": {
+            "type": "integer",
+            "format": "int64",
+            "description": "用户ID"
+          },
+          "role": {
+            "type": "string",
+            "description": "角色",
+            "example": "user"
+          },
+          "content": {
+            "type": "string",
+            "description": "消息内容"
+          },
+          "contentType": {
+            "type": "string",
+            "description": "内容类型",
+            "example": "text"
+          },
+          "messageOrder": {
+            "type": "integer",
+            "format": "int32",
+            "description": "消息序号"
+          },
+          "promptTokens": {
+            "type": "integer",
+            "format": "int32",
+            "description": "提示Token数"
+          },
+          "completionTokens": {
+            "type": "integer",
+            "format": "int32",
+            "description": "补全Token数"
+          },
+          "totalTokens": {
+            "type": "integer",
+            "format": "int32",
+            "description": "总Token数"
+          },
+          "latencyMs": {
+            "type": "integer",
+            "format": "int32",
+            "description": "延迟毫秒"
+          },
+          "modelName": {
+            "type": "string",
+            "description": "模型名称"
+          },
+          "ragEnabled": {
+            "type": "boolean",
+            "description": "是否启用RAG"
+          },
+          "sourceMaterialIds": {
+            "type": "array",
+            "description": "来源资料ID列表",
+            "items": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          "status": {
+            "type": "string",
+            "description": "状态",
+            "example": "success"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "创建时间"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "更新时间"
+          },
+          "extra": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "object"
+            },
+            "description": "扩展信息"
+          }
+        }
+      },
+      "ResultAiChatMessage": {
+        "type": "object",
+        "description": "统一接口返回结构",
+        "properties": {
+          "code": {
+            "type": "integer",
+            "format": "int32",
+            "description": "返回码",
+            "example": 0
+          },
+          "message": {
+            "type": "string",
+            "description": "提示信息",
+            "example": "success"
+          },
+          "data": {
+            "$ref": "#/components/schemas/AiChatMessage",
+            "description": "返回数据"
+          }
+        }
+      },
+      "AssignmentUpdateDTO": {
+        "type": "object",
+        "description": "作业更新参数",
+        "properties": {
+          "title": {
+            "type": "string",
+            "description": "作业标题",
+            "example": "第一章课后练习"
+          },
+          "description": {
+            "type": "string",
+            "description": "作业说明/描述"
+          },
+          "courseId": {
+            "type": "integer",
+            "format": "int64",
+            "description": "关联课程ID"
+          },
+          "courseName": {
+            "type": "string",
+            "description": "所属课程",
+            "example": "软件测试"
+          },
+          "questionIds": {
+            "type": "array",
+            "description": "题目ID数组",
+            "items": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          "startTime": {
+            "type": "string",
+            "format": "date-time",
+            "description": "开始时间"
+          },
+          "deadline": {
+            "type": "string",
+            "format": "date-time",
+            "description": "截止时间"
+          },
+          "totalScore": {
+            "type": "integer",
+            "format": "int32",
+            "description": "总分"
+          },
+          "status": {
+            "type": "string",
+            "description": "状态: draft, published, closed",
+            "example": "published"
+          }
+        }
+      },
+      "Assignment": {
+        "type": "object",
+        "description": "作业",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int64",
+            "description": "作业ID",
+            "example": 1
+          },
+          "title": {
+            "type": "string",
+            "description": "作业标题",
+            "example": "第一章课后练习"
+          },
+          "description": {
+            "type": "string",
+            "description": "作业说明/描述"
+          },
+          "courseId": {
+            "type": "integer",
+            "format": "int64",
+            "description": "关联课程ID"
+          },
+          "courseName": {
+            "type": "string",
+            "description": "所属课程",
+            "example": "软件测试"
+          },
+          "questionIds": {
+            "type": "array",
+            "description": "题目ID数组, 有序",
+            "items": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          "startTime": {
+            "type": "string",
+            "format": "date-time",
+            "description": "开始时间"
+          },
+          "deadline": {
+            "type": "string",
+            "format": "date-time",
+            "description": "截止时间"
+          },
+          "totalScore": {
+            "type": "integer",
+            "format": "int32",
+            "description": "总分"
+          },
+          "status": {
+            "type": "string",
+            "description": "状态: draft, published, closed",
+            "example": "draft"
+          },
+          "createdBy": {
+            "type": "integer",
+            "format": "int64",
+            "description": "创建者ID"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "创建时间"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "更新时间"
+          },
+          "deletedAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "删除时间"
+          },
+          "extra": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "object"
+            },
+            "description": "扩展信息"
+          }
+        }
+      },
+      "ResultAssignment": {
+        "type": "object",
+        "description": "统一接口返回结构",
+        "properties": {
+          "code": {
+            "type": "integer",
+            "format": "int32",
+            "description": "返回码",
+            "example": 0
+          },
+          "message": {
+            "type": "string",
+            "description": "提示信息",
+            "example": "success"
+          },
+          "data": {
+            "$ref": "#/components/schemas/Assignment",
+            "description": "返回数据"
+          }
+        }
+      },
+      "UserCreateDTO": {
+        "type": "object",
+        "description": "用户创建参数",
+        "properties": {
+          "username": {
+            "type": "string",
+            "description": "用户名",
+            "example": "student01",
+            "maxLength": 64,
+            "minLength": 3
+          },
+          "password": {
+            "type": "string",
+            "description": "密码",
+            "example": 123456,
+            "maxLength": 128,
+            "minLength": 6
+          },
+          "nickname": {
+            "type": "string",
+            "description": "昵称",
+            "example": "小明",
+            "maxLength": 64,
+            "minLength": 0
+          },
+          "email": {
+            "type": "string",
+            "description": "邮箱",
+            "example": "student@test.com"
+          },
+          "phone": {
+            "type": "string",
+            "description": "手机号",
+            "example": 13800000000
+          },
+          "role": {
+            "type": "string",
+            "description": "角色",
+            "example": "student"
+          }
+        },
+        "required": [
+          "password",
+          "username"
+        ]
+      },
+      "AssignmentSubmissionCreateDTO": {
+        "type": "object",
+        "description": "作业提交创建参数",
+        "properties": {
+          "assignmentId": {
+            "type": "integer",
+            "format": "int64",
+            "description": "关联作业ID"
+          },
+          "userId": {
+            "type": "integer",
+            "format": "int64",
+            "description": "作答用户ID"
+          },
+          "answers": {
+            "type": "array",
+            "description": "作答详情, JSON数组: [{\"questionId\":1,\"answer\":\"A\"}, ...]",
+            "items": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        "required": [
+          "assignmentId",
+          "userId"
+        ]
+      },
+      "QuestionCreateDTO": {
+        "type": "object",
+        "description": "题目创建参数",
+        "properties": {
+          "type": {
+            "type": "string",
+            "description": "题目类型: single_choice, multiple_choice, fill_blank, short_answer",
+            "example": "single_choice"
+          },
+          "difficulty": {
+            "type": "string",
+            "description": "难度: easy, medium, hard",
+            "example": "medium"
+          },
+          "stem": {
+            "type": "string",
+            "description": "题干"
+          },
+          "options": {
+            "type": "array",
+            "description": "选项(选择题), JSON数组格式: [{\"label\":\"A\",\"content\":\"选项内容\"}, ...]",
+            "items": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "string"
+              }
+            }
+          },
+          "answer": {
+            "type": "string",
+            "description": "答案"
+          },
+          "explanation": {
+            "type": "string",
+            "description": "解析"
+          },
+          "courseName": {
+            "type": "string",
+            "description": "所属课程",
+            "example": "软件测试"
+          },
+          "category": {
+            "type": "string",
+            "description": "分类/章节",
+            "example": "单元测试"
+          },
+          "tags": {
+            "type": "array",
+            "description": "标签",
+            "items": {
+              "type": "string"
+            }
+          },
+          "createdBy": {
+            "type": "integer",
+            "format": "int64",
+            "description": "创建者ID"
+          }
+        },
+        "required": [
+          "answer",
+          "stem",
+          "type"
+        ]
+      },
+      "CommunityPostCreateDTO": {
+        "type": "object",
+        "description": "社区帖子创建参数",
+        "properties": {
+          "userId": {
+            "type": "integer",
+            "format": "int64",
+            "description": "用户ID"
+          },
+          "title": {
+            "type": "string",
+            "description": "标题",
+            "example": "关于软件工程的讨论"
+          },
+          "content": {
+            "type": "string",
+            "description": "内容"
+          },
+          "contentType": {
+            "type": "string",
+            "description": "内容类型",
+            "example": "markdown"
+          },
+          "summary": {
+            "type": "string",
+            "description": "摘要"
+          },
+          "tags": {
+            "type": "array",
+            "description": "标签",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "content",
+          "title",
+          "userId"
+        ]
+      },
+      "CourseMaterialCreateDTO": {
+        "type": "object",
+        "description": "课程资料创建参数",
+        "properties": {
+          "title": {
+            "type": "string",
+            "description": "标题",
+            "example": "软件工程导论"
+          },
+          "summary": {
+            "type": "string",
+            "description": "摘要"
+          },
+          "courseName": {
+            "type": "string",
+            "description": "课程名称",
+            "example": "软件工程"
+          },
+          "category": {
+            "type": "string",
+            "description": "分类",
+            "example": "理论基础"
+          },
+          "sourceType": {
+            "type": "string",
+            "description": "来源类型",
+            "example": "manual"
+          },
+          "sourceUrl": {
+            "type": "string",
+            "description": "来源URL"
+          },
+          "content": {
+            "type": "string",
+            "description": "内容"
+          },
+          "tags": {
+            "type": "array",
+            "description": "标签",
+            "items": {
+              "type": "string"
+            }
+          },
+          "createdBy": {
+            "type": "integer",
+            "format": "int64",
+            "description": "创建者ID"
+          }
+        },
+        "required": [
+          "content",
+          "title"
+        ]
+      },
+      "KnowledgePointCreateDTO": {
+        "type": "object",
+        "description": "知识点创建参数",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "知识点名称",
+            "example": "等价类划分"
+          },
+          "content": {
+            "type": "string",
+            "description": "知识点内容"
+          },
+          "courseName": {
+            "type": "string",
+            "description": "所属课程名",
+            "example": "软件测试"
+          },
+          "category": {
+            "type": "string",
+            "description": "分类",
+            "example": "黑盒测试"
+          },
+          "tags": {
+            "type": "array",
+            "description": "标签",
+            "items": {
+              "type": "string"
+            }
+          },
+          "createdBy": {
+            "type": "integer",
+            "format": "int64",
+            "description": "创建者ID"
+          }
+        },
+        "required": [
+          "content",
+          "name"
+        ]
+      },
+      "CourseCreateDTO": {
+        "type": "object",
+        "description": "课程创建参数",
+        "properties": {
+          "title": {
+            "type": "string",
+            "description": "课程名称",
+            "example": "软件测试"
+          },
+          "description": {
+            "type": "string",
+            "description": "课程介绍"
+          },
+          "coverUrl": {
+            "type": "string",
+            "description": "封面图URL"
+          },
+          "createdBy": {
+            "type": "integer",
+            "format": "int64",
+            "description": "创建者ID"
+          }
+        },
+        "required": [
+          "title"
+        ]
+      },
+      "CourseUnitCreateDTO": {
+        "type": "object",
+        "description": "课程单元创建参数",
+        "properties": {
+          "courseId": {
+            "type": "integer",
+            "format": "int64",
+            "description": "所属课程ID"
+          },
+          "title": {
+            "type": "string",
+            "description": "单元名称",
+            "example": "第一章 软件测试基础"
+          },
+          "description": {
+            "type": "string",
+            "description": "单元描述"
+          },
+          "sortOrder": {
+            "type": "integer",
+            "format": "int32",
+            "description": "排序序号",
+            "example": 0
+          }
+        },
+        "required": [
+          "courseId",
+          "title"
+        ]
+      },
+      "CourseLessonCreateDTO": {
+        "type": "object",
+        "description": "课时创建参数",
+        "properties": {
+          "unitId": {
+            "type": "integer",
+            "format": "int64",
+            "description": "所属单元ID"
+          },
+          "title": {
+            "type": "string",
+            "description": "课时标题",
+            "example": 1.1
+          },
+          "content": {
+            "type": "string",
+            "description": "课时正文内容"
+          },
+          "questionIds": {
+            "type": "array",
+            "description": "题目ID数组",
+            "items": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          "knowledgePointIds": {
+            "type": "array",
+            "description": "知识点ID数组",
+            "items": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          "sortOrder": {
+            "type": "integer",
+            "format": "int32",
+            "description": "排序序号",
+            "example": 0
+          }
+        },
+        "required": [
+          "title",
+          "unitId"
+        ]
+      },
+      "CommunityCommentCreateDTO": {
+        "type": "object",
+        "description": "社区评论创建参数",
+        "properties": {
+          "postId": {
+            "type": "integer",
+            "format": "int64",
+            "description": "帖子ID"
+          },
+          "userId": {
+            "type": "integer",
+            "format": "int64",
+            "description": "用户ID"
+          },
+          "parentId": {
+            "type": "integer",
+            "format": "int64",
+            "description": "父评论ID"
+          },
+          "replyToUserId": {
+            "type": "integer",
+            "format": "int64",
+            "description": "回复目标用户ID"
+          },
+          "content": {
+            "type": "string",
+            "description": "评论内容"
+          }
+        },
+        "required": [
+          "content",
+          "postId",
+          "userId"
+        ]
+      },
+      "MaterialChunkCreateDTO": {
+        "type": "object",
+        "description": "资料切片创建参数",
+        "properties": {
+          "materialId": {
+            "type": "integer",
+            "format": "int64",
+            "description": "资料ID"
+          },
+          "chunkIndex": {
+            "type": "integer",
+            "format": "int32",
+            "description": "切片序号"
+          },
+          "content": {
+            "type": "string",
+            "description": "切片内容"
+          },
+          "tokenCount": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Token数量"
+          },
+          "keywords": {
+            "type": "array",
+            "description": "关键词",
+            "items": {
+              "type": "string"
+            }
+          },
+          "embeddingModel": {
+            "type": "string",
+            "description": "嵌入模型"
+          },
+          "embeddingVectorId": {
+            "type": "string",
+            "description": "嵌入向量ID"
+          }
+        },
+        "required": [
+          "chunkIndex",
+          "content",
+          "materialId"
+        ]
+      },
+      "AiChatSessionCreateDTO": {
+        "type": "object",
+        "description": "AI会话创建参数",
+        "properties": {
+          "userId": {
+            "type": "integer",
+            "format": "int64",
+            "description": "用户ID"
+          },
+          "title": {
+            "type": "string",
+            "description": "会话标题",
+            "example": "软件工程问答"
+          },
+          "chatMode": {
+            "type": "string",
+            "description": "会话模式",
+            "example": "chat"
+          },
+          "systemPrompt": {
+            "type": "string",
+            "description": "系统提示词"
+          },
+          "modelName": {
+            "type": "string",
+            "description": "模型名称"
+          }
+        },
+        "required": [
+          "userId"
+        ]
+      },
+      "AiChatMessageCreateDTO": {
+        "type": "object",
+        "description": "AI消息创建参数",
+        "properties": {
+          "sessionId": {
+            "type": "integer",
+            "format": "int64",
+            "description": "会话ID"
+          },
+          "userId": {
+            "type": "integer",
+            "format": "int64",
+            "description": "用户ID"
+          },
+          "role": {
+            "type": "string",
+            "description": "角色",
+            "example": "user"
+          },
+          "content": {
+            "type": "string",
+            "description": "消息内容"
+          },
+          "contentType": {
+            "type": "string",
+            "description": "内容类型",
+            "example": "text"
+          },
+          "messageOrder": {
+            "type": "integer",
+            "format": "int32",
+            "description": "消息序号"
+          },
+          "promptTokens": {
+            "type": "integer",
+            "format": "int32",
+            "description": "提示Token数"
+          },
+          "completionTokens": {
+            "type": "integer",
+            "format": "int32",
+            "description": "补全Token数"
+          },
+          "totalTokens": {
+            "type": "integer",
+            "format": "int32",
+            "description": "总Token数"
+          },
+          "latencyMs": {
+            "type": "integer",
+            "format": "int32",
+            "description": "延迟毫秒"
+          },
+          "modelName": {
+            "type": "string",
+            "description": "模型名称"
+          },
+          "ragEnabled": {
+            "type": "boolean",
+            "description": "是否启用RAG"
+          },
+          "sourceMaterialIds": {
+            "type": "array",
+            "description": "来源资料ID列表",
+            "items": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        },
+        "required": [
+          "content",
+          "messageOrder",
+          "role",
+          "sessionId"
+        ]
+      },
+      "LoginDTO": {
+        "type": "object",
+        "description": "登录请求参数",
+        "properties": {
+          "username": {
+            "type": "string",
+            "description": "用户名",
+            "example": "student01"
+          },
+          "password": {
+            "type": "string",
+            "description": "密码",
+            "example": 123456
+          }
+        },
+        "required": [
+          "password",
+          "username"
+        ]
+      },
+      "LoginResponse": {
+        "type": "object",
+        "description": "登录响应",
+        "properties": {
+          "token": {
+            "type": "string",
+            "description": "JWT令牌"
+          },
+          "userId": {
+            "type": "integer",
+            "format": "int64",
+            "description": "用户ID"
+          },
+          "username": {
+            "type": "string",
+            "description": "用户名"
+          },
+          "nickname": {
+            "type": "string",
+            "description": "昵称"
+          },
+          "role": {
+            "type": "string",
+            "description": "角色"
+          }
+        }
+      },
+      "ResultLoginResponse": {
+        "type": "object",
+        "description": "统一接口返回结构",
+        "properties": {
+          "code": {
+            "type": "integer",
+            "format": "int32",
+            "description": "返回码",
+            "example": 0
+          },
+          "message": {
+            "type": "string",
+            "description": "提示信息",
+            "example": "success"
+          },
+          "data": {
+            "$ref": "#/components/schemas/LoginResponse",
+            "description": "返回数据"
+          }
+        }
+      },
+      "AssignmentCreateDTO": {
+        "type": "object",
+        "description": "作业创建参数",
+        "properties": {
+          "title": {
+            "type": "string",
+            "description": "作业标题",
+            "example": "第一章课后练习"
+          },
+          "description": {
+            "type": "string",
+            "description": "作业说明/描述"
+          },
+          "courseId": {
+            "type": "integer",
+            "format": "int64",
+            "description": "关联课程ID"
+          },
+          "courseName": {
+            "type": "string",
+            "description": "所属课程",
+            "example": "软件测试"
+          },
+          "questionIds": {
+            "type": "array",
+            "description": "题目ID数组",
+            "items": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          "startTime": {
+            "type": "string",
+            "format": "date-time",
+            "description": "开始时间"
+          },
+          "deadline": {
+            "type": "string",
+            "format": "date-time",
+            "description": "截止时间"
+          },
+          "totalScore": {
+            "type": "integer",
+            "format": "int32",
+            "description": "总分"
+          },
+          "createdBy": {
+            "type": "integer",
+            "format": "int64",
+            "description": "创建者ID"
+          }
+        },
+        "required": [
+          "title"
+        ]
+      },
+      "ResultListSysUser": {
+        "type": "object",
+        "description": "统一接口返回结构",
+        "properties": {
+          "code": {
+            "type": "integer",
+            "format": "int32",
+            "description": "返回码",
+            "example": 0
+          },
+          "message": {
+            "type": "string",
+            "description": "提示信息",
+            "example": "success"
+          },
+          "data": {
+            "type": "array",
+            "description": "返回数据",
+            "items": {
+              "$ref": "#/components/schemas/SysUser"
+            }
+          }
+        }
+      },
+      "PageQuery": {
+        "type": "object",
+        "description": "分页查询参数",
+        "properties": {
+          "page": {
+            "type": "integer",
+            "format": "int32",
+            "description": "页码（从0开始）",
+            "example": 0,
+            "minimum": 0
+          },
+          "size": {
+            "type": "integer",
+            "format": "int32",
+            "description": "每页数量",
+            "example": 10,
+            "maximum": 100,
+            "minimum": 1
+          },
+          "sortBy": {
+            "type": "string",
+            "description": "排序字段",
+            "example": "id"
+          },
+          "sortDir": {
+            "type": "string",
+            "description": "排序方向",
+            "example": "desc"
+          }
+        }
+      },
+      "PageResultSysUser": {
+        "type": "object",
+        "properties": {
+          "records": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SysUser"
+            }
+          },
+          "total": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "page": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "size": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "totalPages": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
+      "ResultPageResultSysUser": {
+        "type": "object",
+        "description": "统一接口返回结构",
+        "properties": {
+          "code": {
+            "type": "integer",
+            "format": "int32",
+            "description": "返回码",
+            "example": 0
+          },
+          "message": {
+            "type": "string",
+            "description": "提示信息",
+            "example": "success"
+          },
+          "data": {
+            "$ref": "#/components/schemas/PageResultSysUser",
+            "description": "返回数据"
+          }
+        }
+      },
+      "ResultListAssignmentSubmission": {
+        "type": "object",
+        "description": "统一接口返回结构",
+        "properties": {
+          "code": {
+            "type": "integer",
+            "format": "int32",
+            "description": "返回码",
+            "example": 0
+          },
+          "message": {
+            "type": "string",
+            "description": "提示信息",
+            "example": "success"
+          },
+          "data": {
+            "type": "array",
+            "description": "返回数据",
+            "items": {
+              "$ref": "#/components/schemas/AssignmentSubmission"
+            }
+          }
+        }
+      },
+      "PageResultAssignmentSubmission": {
+        "type": "object",
+        "properties": {
+          "records": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AssignmentSubmission"
+            }
+          },
+          "total": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "page": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "size": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "totalPages": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
+      "ResultPageResultAssignmentSubmission": {
+        "type": "object",
+        "description": "统一接口返回结构",
+        "properties": {
+          "code": {
+            "type": "integer",
+            "format": "int32",
+            "description": "返回码",
+            "example": 0
+          },
+          "message": {
+            "type": "string",
+            "description": "提示信息",
+            "example": "success"
+          },
+          "data": {
+            "$ref": "#/components/schemas/PageResultAssignmentSubmission",
+            "description": "返回数据"
+          }
+        }
+      },
+      "ResultListQuestion": {
+        "type": "object",
+        "description": "统一接口返回结构",
+        "properties": {
+          "code": {
+            "type": "integer",
+            "format": "int32",
+            "description": "返回码",
+            "example": 0
+          },
+          "message": {
+            "type": "string",
+            "description": "提示信息",
+            "example": "success"
+          },
+          "data": {
+            "type": "array",
+            "description": "返回数据",
+            "items": {
+              "$ref": "#/components/schemas/Question"
+            }
+          }
+        }
+      },
+      "PageResultQuestion": {
+        "type": "object",
+        "properties": {
+          "records": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Question"
+            }
+          },
+          "total": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "page": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "size": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "totalPages": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
+      "ResultPageResultQuestion": {
+        "type": "object",
+        "description": "统一接口返回结构",
+        "properties": {
+          "code": {
+            "type": "integer",
+            "format": "int32",
+            "description": "返回码",
+            "example": 0
+          },
+          "message": {
+            "type": "string",
+            "description": "提示信息",
+            "example": "success"
+          },
+          "data": {
+            "$ref": "#/components/schemas/PageResultQuestion",
+            "description": "返回数据"
+          }
+        }
+      },
+      "ResultListCommunityPost": {
+        "type": "object",
+        "description": "统一接口返回结构",
+        "properties": {
+          "code": {
+            "type": "integer",
+            "format": "int32",
+            "description": "返回码",
+            "example": 0
+          },
+          "message": {
+            "type": "string",
+            "description": "提示信息",
+            "example": "success"
+          },
+          "data": {
+            "type": "array",
+            "description": "返回数据",
+            "items": {
+              "$ref": "#/components/schemas/CommunityPost"
+            }
+          }
+        }
+      },
+      "PageResultCommunityPost": {
+        "type": "object",
+        "properties": {
+          "records": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CommunityPost"
+            }
+          },
+          "total": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "page": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "size": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "totalPages": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
+      "ResultPageResultCommunityPost": {
+        "type": "object",
+        "description": "统一接口返回结构",
+        "properties": {
+          "code": {
+            "type": "integer",
+            "format": "int32",
+            "description": "返回码",
+            "example": 0
+          },
+          "message": {
+            "type": "string",
+            "description": "提示信息",
+            "example": "success"
+          },
+          "data": {
+            "$ref": "#/components/schemas/PageResultCommunityPost",
+            "description": "返回数据"
+          }
+        }
+      },
+      "ResultListCourseMaterial": {
+        "type": "object",
+        "description": "统一接口返回结构",
+        "properties": {
+          "code": {
+            "type": "integer",
+            "format": "int32",
+            "description": "返回码",
+            "example": 0
+          },
+          "message": {
+            "type": "string",
+            "description": "提示信息",
+            "example": "success"
+          },
+          "data": {
+            "type": "array",
+            "description": "返回数据",
+            "items": {
+              "$ref": "#/components/schemas/CourseMaterial"
+            }
+          }
+        }
+      },
+      "PageResultCourseMaterial": {
+        "type": "object",
+        "properties": {
+          "records": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CourseMaterial"
+            }
+          },
+          "total": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "page": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "size": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "totalPages": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
+      "ResultPageResultCourseMaterial": {
+        "type": "object",
+        "description": "统一接口返回结构",
+        "properties": {
+          "code": {
+            "type": "integer",
+            "format": "int32",
+            "description": "返回码",
+            "example": 0
+          },
+          "message": {
+            "type": "string",
+            "description": "提示信息",
+            "example": "success"
+          },
+          "data": {
+            "$ref": "#/components/schemas/PageResultCourseMaterial",
+            "description": "返回数据"
+          }
+        }
+      },
+      "ResultListKnowledgePoint": {
+        "type": "object",
+        "description": "统一接口返回结构",
+        "properties": {
+          "code": {
+            "type": "integer",
+            "format": "int32",
+            "description": "返回码",
+            "example": 0
+          },
+          "message": {
+            "type": "string",
+            "description": "提示信息",
+            "example": "success"
+          },
+          "data": {
+            "type": "array",
+            "description": "返回数据",
+            "items": {
+              "$ref": "#/components/schemas/KnowledgePoint"
+            }
+          }
+        }
+      },
+      "PageResultKnowledgePoint": {
+        "type": "object",
+        "properties": {
+          "records": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/KnowledgePoint"
+            }
+          },
+          "total": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "page": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "size": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "totalPages": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
+      "ResultPageResultKnowledgePoint": {
+        "type": "object",
+        "description": "统一接口返回结构",
+        "properties": {
+          "code": {
+            "type": "integer",
+            "format": "int32",
+            "description": "返回码",
+            "example": 0
+          },
+          "message": {
+            "type": "string",
+            "description": "提示信息",
+            "example": "success"
+          },
+          "data": {
+            "$ref": "#/components/schemas/PageResultKnowledgePoint",
+            "description": "返回数据"
+          }
+        }
+      },
+      "ResultListCourse": {
+        "type": "object",
+        "description": "统一接口返回结构",
+        "properties": {
+          "code": {
+            "type": "integer",
+            "format": "int32",
+            "description": "返回码",
+            "example": 0
+          },
+          "message": {
+            "type": "string",
+            "description": "提示信息",
+            "example": "success"
+          },
+          "data": {
+            "type": "array",
+            "description": "返回数据",
+            "items": {
+              "$ref": "#/components/schemas/Course"
+            }
+          }
+        }
+      },
+      "PageResultCourse": {
+        "type": "object",
+        "properties": {
+          "records": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Course"
+            }
+          },
+          "total": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "page": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "size": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "totalPages": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
+      "ResultPageResultCourse": {
+        "type": "object",
+        "description": "统一接口返回结构",
+        "properties": {
+          "code": {
+            "type": "integer",
+            "format": "int32",
+            "description": "返回码",
+            "example": 0
+          },
+          "message": {
+            "type": "string",
+            "description": "提示信息",
+            "example": "success"
+          },
+          "data": {
+            "$ref": "#/components/schemas/PageResultCourse",
+            "description": "返回数据"
+          }
+        }
+      },
+      "ResultListCourseUnit": {
+        "type": "object",
+        "description": "统一接口返回结构",
+        "properties": {
+          "code": {
+            "type": "integer",
+            "format": "int32",
+            "description": "返回码",
+            "example": 0
+          },
+          "message": {
+            "type": "string",
+            "description": "提示信息",
+            "example": "success"
+          },
+          "data": {
+            "type": "array",
+            "description": "返回数据",
+            "items": {
+              "$ref": "#/components/schemas/CourseUnit"
+            }
+          }
+        }
+      },
+      "ResultListCourseLesson": {
+        "type": "object",
+        "description": "统一接口返回结构",
+        "properties": {
+          "code": {
+            "type": "integer",
+            "format": "int32",
+            "description": "返回码",
+            "example": 0
+          },
+          "message": {
+            "type": "string",
+            "description": "提示信息",
+            "example": "success"
+          },
+          "data": {
+            "type": "array",
+            "description": "返回数据",
+            "items": {
+              "$ref": "#/components/schemas/CourseLesson"
+            }
+          }
+        }
+      },
+      "ResultListCommunityComment": {
+        "type": "object",
+        "description": "统一接口返回结构",
+        "properties": {
+          "code": {
+            "type": "integer",
+            "format": "int32",
+            "description": "返回码",
+            "example": 0
+          },
+          "message": {
+            "type": "string",
+            "description": "提示信息",
+            "example": "success"
+          },
+          "data": {
+            "type": "array",
+            "description": "返回数据",
+            "items": {
+              "$ref": "#/components/schemas/CommunityComment"
+            }
+          }
+        }
+      },
+      "PageResultCommunityComment": {
+        "type": "object",
+        "properties": {
+          "records": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CommunityComment"
+            }
+          },
+          "total": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "page": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "size": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "totalPages": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
+      "ResultPageResultCommunityComment": {
+        "type": "object",
+        "description": "统一接口返回结构",
+        "properties": {
+          "code": {
+            "type": "integer",
+            "format": "int32",
+            "description": "返回码",
+            "example": 0
+          },
+          "message": {
+            "type": "string",
+            "description": "提示信息",
+            "example": "success"
+          },
+          "data": {
+            "$ref": "#/components/schemas/PageResultCommunityComment",
+            "description": "返回数据"
+          }
+        }
+      },
+      "ResultListMaterialChunk": {
+        "type": "object",
+        "description": "统一接口返回结构",
+        "properties": {
+          "code": {
+            "type": "integer",
+            "format": "int32",
+            "description": "返回码",
+            "example": 0
+          },
+          "message": {
+            "type": "string",
+            "description": "提示信息",
+            "example": "success"
+          },
+          "data": {
+            "type": "array",
+            "description": "返回数据",
+            "items": {
+              "$ref": "#/components/schemas/MaterialChunk"
+            }
+          }
+        }
+      },
+      "PageResultMaterialChunk": {
+        "type": "object",
+        "properties": {
+          "records": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MaterialChunk"
+            }
+          },
+          "total": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "page": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "size": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "totalPages": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
+      "ResultPageResultMaterialChunk": {
+        "type": "object",
+        "description": "统一接口返回结构",
+        "properties": {
+          "code": {
+            "type": "integer",
+            "format": "int32",
+            "description": "返回码",
+            "example": 0
+          },
+          "message": {
+            "type": "string",
+            "description": "提示信息",
+            "example": "success"
+          },
+          "data": {
+            "$ref": "#/components/schemas/PageResultMaterialChunk",
+            "description": "返回数据"
+          }
+        }
+      },
+      "ResultListAiChatSession": {
+        "type": "object",
+        "description": "统一接口返回结构",
+        "properties": {
+          "code": {
+            "type": "integer",
+            "format": "int32",
+            "description": "返回码",
+            "example": 0
+          },
+          "message": {
+            "type": "string",
+            "description": "提示信息",
+            "example": "success"
+          },
+          "data": {
+            "type": "array",
+            "description": "返回数据",
+            "items": {
+              "$ref": "#/components/schemas/AiChatSession"
+            }
+          }
+        }
+      },
+      "PageResultAiChatSession": {
+        "type": "object",
+        "properties": {
+          "records": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AiChatSession"
+            }
+          },
+          "total": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "page": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "size": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "totalPages": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
+      "ResultPageResultAiChatSession": {
+        "type": "object",
+        "description": "统一接口返回结构",
+        "properties": {
+          "code": {
+            "type": "integer",
+            "format": "int32",
+            "description": "返回码",
+            "example": 0
+          },
+          "message": {
+            "type": "string",
+            "description": "提示信息",
+            "example": "success"
+          },
+          "data": {
+            "$ref": "#/components/schemas/PageResultAiChatSession",
+            "description": "返回数据"
+          }
+        }
+      },
+      "ResultListAiChatMessage": {
+        "type": "object",
+        "description": "统一接口返回结构",
+        "properties": {
+          "code": {
+            "type": "integer",
+            "format": "int32",
+            "description": "返回码",
+            "example": 0
+          },
+          "message": {
+            "type": "string",
+            "description": "提示信息",
+            "example": "success"
+          },
+          "data": {
+            "type": "array",
+            "description": "返回数据",
+            "items": {
+              "$ref": "#/components/schemas/AiChatMessage"
+            }
+          }
+        }
+      },
+      "PageResultAiChatMessage": {
+        "type": "object",
+        "properties": {
+          "records": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AiChatMessage"
+            }
+          },
+          "total": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "page": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "size": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "totalPages": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
+      "ResultPageResultAiChatMessage": {
+        "type": "object",
+        "description": "统一接口返回结构",
+        "properties": {
+          "code": {
+            "type": "integer",
+            "format": "int32",
+            "description": "返回码",
+            "example": 0
+          },
+          "message": {
+            "type": "string",
+            "description": "提示信息",
+            "example": "success"
+          },
+          "data": {
+            "$ref": "#/components/schemas/PageResultAiChatMessage",
+            "description": "返回数据"
+          }
+        }
+      },
+      "ResultListAssignment": {
+        "type": "object",
+        "description": "统一接口返回结构",
+        "properties": {
+          "code": {
+            "type": "integer",
+            "format": "int32",
+            "description": "返回码",
+            "example": 0
+          },
+          "message": {
+            "type": "string",
+            "description": "提示信息",
+            "example": "success"
+          },
+          "data": {
+            "type": "array",
+            "description": "返回数据",
+            "items": {
+              "$ref": "#/components/schemas/Assignment"
+            }
+          }
+        }
+      },
+      "PageResultAssignment": {
+        "type": "object",
+        "properties": {
+          "records": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Assignment"
+            }
+          },
+          "total": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "page": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "size": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "totalPages": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
+      "ResultPageResultAssignment": {
+        "type": "object",
+        "description": "统一接口返回结构",
+        "properties": {
+          "code": {
+            "type": "integer",
+            "format": "int32",
+            "description": "返回码",
+            "example": 0
+          },
+          "message": {
+            "type": "string",
+            "description": "提示信息",
+            "example": "success"
+          },
+          "data": {
+            "$ref": "#/components/schemas/PageResultAssignment",
+            "description": "返回数据"
+          }
+        }
+      },
+      "ResultVoid": {
+        "type": "object",
+        "description": "统一接口返回结构",
+        "properties": {
+          "code": {
+            "type": "integer",
+            "format": "int32",
+            "description": "返回码",
+            "example": 0
+          },
+          "message": {
+            "type": "string",
+            "description": "提示信息",
+            "example": "success"
+          },
+          "data": {
+            "type": "object",
+            "description": "返回数据"
+          }
+        }
+      }
+    },
+    "securitySchemes": {
+      "Bearer Token": {
+        "type": "http",
+        "description": "输入JWT令牌",
+        "name": "Authorization",
+        "scheme": "bearer",
+        "bearerFormat": "JWT"
+      }
+    }
+  }
+}
